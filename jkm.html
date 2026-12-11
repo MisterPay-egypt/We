@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="monetag" content="726cdbe062eafed227729b82d001b69d">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>استمرار</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:#111;color:#fff;text-align:center;padding:20px}
+.box{background:#fff;color:#111;max-width:420px;margin:40px auto;padding:30px;border-radius:20px}
+.box h1{font-size:24px;margin-bottom:10px}
+.box p{color:#555;margin-bottom:20px}
+.btn{display:block;background:#e60000;color:#fff;font-weight:900;padding:18px;border-radius:50px;font-size:20px;cursor:pointer;border:none;width:100%}
+.note{margin-top:15px;font-size:13px;color:#777}
+.progress{height:10px;background:#eee;border-radius:10px;margin:20px 0;overflow:hidden}
+.bar{height:100%;background:#25D366;width:0%;transition:.3s}
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h1>أهلاً بيك 👋</h1>
+  <p>دوس على الزرار 3 مرات للاستمرار</p>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <button class="btn" id="mainBtn">اضغط هنا للاستمرار - فاضل 3 ضغطات</button>
+  <div class="note">اضغط وارجع للصفحة تاني، وكمل لحد ما تخلص</div>
+</div>
+
+<script>
+let clicks = 0;
+let btn = document.getElementById('mainBtn');
+let bar = document.getElementById('bar');
+let smartLink = 'https://araplhn.org/4/76854d2b7354794f2f8862990aa06c1b';
+
+btn.onclick = function() {
+  clicks++;
+  if (clicks === 1) {
+    btn.innerText = 'اضغط تاني - فاضل ضغطتين';
+    bar.style.width = '33%';
+    return;
+  }
+  if (clicks === 2) {
+    btn.innerText = 'اضغط آخر مرة - فاضل ضغطة واحدة';
+    bar.style.width = '66%';
+    return;
+  }
+  if (clicks >= 3) {
+    window.location.href = smartLink;
+  }
+};
+</script>
+
+<!-- Evadav Popunder -->
+<script async src="https://pufted.com/p/waWQiOjEyNDM2NDksInNpZCI6MTgzNDA3OSwid2lkIjo3NTI4MDcsInNyYyI6Mn0=eyJ.js"></script>
+
+<!-- Adsterra Social Bar -->
+<script data-cfasync="false" src="https://abscloud.org/1/a244d474ae4110719b3bf37ae260bbe0"></script>
+
+<!-- Adsterra Popunder -->
+<script data-cfasync="false" src="https://bauval.org/14/0a9af9259a250cea3da181b4ce363855"></script>
+
+</body>
+</html>
