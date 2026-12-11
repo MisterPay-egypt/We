@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b3a">
+<title>Engzni Halan | انجزني حالاً</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#071b3a;--navy2:#0b2d61;--blue:#1558bd;--blue2:#2878e8;
+  --ice:#edf4ff;--paper:#fffdfa;--ink:#10213e;--muted:#66758d;
+  --line:#dce6f3;--green:#13a45b;--shadow:0 14px 34px rgba(12,39,81,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:'Tajawal',sans-serif;color:var(--ink);background:linear-gradient(180deg,#f5f8ff 0%,#fffdfa 55%,#f4f7fc 100%);line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+button{cursor:pointer}
+.container{width:min(1320px,calc(100% - 42px));margin:auto}
+
+/* Header */
+header{height:76px;position:sticky;top:0;z-index:100;background:rgba(5,22,49,.97);border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 8px 24px rgba(0,0,0,.12);backdrop-filter:blur(14px)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{display:flex;align-items:center;gap:11px;color:white;font-size:23px;font-weight:900;white-space:nowrap}
+.brand-mark{width:43px;height:43px;border-radius:50% 50% 50% 12px;display:grid;place-items:center;background:linear-gradient(145deg,#3b8cf4,#123b83);border:1px solid #6da8f7;box-shadow:inset 0 0 15px #ffffff2b}
+.brand-mark svg{width:25px;height:25px}
+.brand span span{color:#48a1ff}
+.nav-links{display:flex;align-items:center;gap:30px;color:#e5efff;font-weight:700;font-size:15px}
+.nav-links a{transition:.2s}
+.nav-links a:hover{color:#72b6ff}
+.header-actions{display:flex;align-items:center;gap:12px}
+.whatsapp-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 19px;border-radius:999px;background:linear-gradient(135deg,#19b86a,#07884a);color:#fff;font-weight:900;box-shadow:0 8px 18px #0a9c5733;transition:.2s}
+.whatsapp-btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.menu-btn{width:43px;height:43px;border:1px solid #ffffff26;background:#ffffff12;color:#fff;border-radius:50%;display:none;place-items:center;font-size:22px}
+.mobile-menu{display:none;position:absolute;top:76px;right:0;left:0;background:#071b3a;padding:12px 22px 20px;box-shadow:0 16px 24px #06152d33}
+.mobile-menu.open{display:grid}
+.mobile-menu a{color:white;padding:12px;border-bottom:1px solid #ffffff18;font-weight:700}
+
+/* Hero */
+.hero{position:relative;min-height:370px;overflow:hidden;background:
+ radial-gradient(ellipse at 17% 55%,#1c65bd 0%,#103b78 28%,transparent 50%),
+ linear-gradient(100deg,#09244d 0%,#143d79 43%,#f5e9df 43%,#fff8f0 100%)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 30%,rgba(255,255,255,.12) 42%,rgba(255,255,255,.1));pointer-events:none}
+.hero-inner{min-height:370px;display:grid;grid-template-columns:1.03fr .97fr;align-items:center;position:relative;z-index:1}
+.hero-visual{height:350px;display:flex;align-items:center;justify-content:center;position:relative;isolation:isolate}
+.visual-glow{position:absolute;width:330px;height:260px;border-radius:50%;background:#2e8cff55;filter:blur(45px);z-index:-1}
+.device-scene{width:min(95%,570px);height:270px;position:relative}
+.laptop{position:absolute;left:4%;bottom:5px;width:68%;height:205px;border:9px solid #111b2b;border-bottom-width:17px;border-radius:17px 17px 8px 8px;background:linear-gradient(135deg,#061b3b,#0e5cb2 55%,#04142c);box-shadow:0 24px 30px #020b1b80;transform:perspective(700px) rotateY(8deg)}
+.laptop:before{content:"";position:absolute;inset:12px;border:1px solid #7cbaff55;border-radius:7px;background:radial-gradient(circle at 50% 45%,#27a2ff88,transparent 35%),linear-gradient(135deg,#0c2855,#07152d)}
+.laptop:after{content:"";position:absolute;bottom:-24px;left:-7%;width:114%;height:13px;border-radius:2px 2px 12px 12px;background:linear-gradient(#aebbd0,#46566e);box-shadow:0 9px 15px #0008}
+.screen-orbit{position:absolute;z-index:2;inset:48px 20px auto auto;width:135px;height:135px;border-radius:50%;border:1px solid #79c5ff88;box-shadow:0 0 35px #2c9cff66;display:grid;place-items:center;color:#fff;font-size:65px}
+.floating-app{position:absolute;z-index:4;width:76px;height:76px;border-radius:20px;display:grid;place-items:center;font-weight:900;font-size:25px;color:white;box-shadow:0 14px 22px #020b1b66;border:1px solid #ffffff55;transform:rotate(-9deg)}
+.app-netflix{top:5px;left:36%;background:linear-gradient(145deg,#252525,#050505);color:#f01924;font-size:43px}
+.app-ai{top:30px;right:8%;background:linear-gradient(145deg,#20c9a3,#087a70);font-size:34px}
+.app-game{right:0;bottom:40px;background:linear-gradient(145deg,#373e9c,#101d56);color:#ffcb42;font-size:17px}
+.controller{position:absolute;right:23%;bottom:0;width:125px;height:72px;border-radius:28px 28px 38px 38px;background:linear-gradient(145deg,#303a4d,#080e19);border:2px solid #7b879b;box-shadow:0 13px 20px #0008;transform:rotate(8deg)}
+.controller:before,.controller:after{content:"";position:absolute;width:17px;height:17px;border-radius:50%;background:#aab6c8;top:23px;box-shadow:0 0 0 4px #151e2e}
+.controller:before{left:23px}.controller:after{right:23px;background:#e65b5b}
+.hero-copy{padding:35px 10px 35px 4%;text-align:right}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#1859a8;background:#e8f2ff;border:1px solid #cbdfff;padding:6px 13px;border-radius:999px;font-weight:800;font-size:13px;margin-bottom:13px}
+.hero h1{font-size:clamp(38px,5vw,68px);line-height:1.12;font-weight:900;color:#071d40;letter-spacing:-1px}
+.hero h1 span{color:#1c64c6}
+.hero-copy>p{font-size:20px;font-weight:800;color:#344b6c;margin:16px 0 20px}
+.search-box{display:flex;align-items:center;gap:8px;background:white;border:1px solid #d8e3f2;padding:6px;border-radius:999px;max-width:520px;box-shadow:0 10px 24px #183d7020}
+.search-box input{min-width:0;flex:1;border:0;outline:0;background:transparent;padding:10px 16px;color:var(--ink);font-size:14px}
+.search-box button{border:0;border-radius:999px;background:linear-gradient(135deg,#1764ca,#0d438e);color:white;padding:10px 28px;font-weight:900}
+.hero-note{margin-top:12px;color:#63738a;font-size:13px;font-weight:700}
+
+/* Category cards */
+.categories{padding:22px 0 8px}
+.category-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.category-card{min-height:172px;border-radius:22px;overflow:hidden;position:relative;display:flex;align-items:center;padding:22px 28px;background:linear-gradient(110deg,#dbe9ff,#f8fbff);border:1px solid #cddcf0;box-shadow:var(--shadow);isolation:isolate}
+.category-card:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 15% 50%,#2879d933,transparent 38%),linear-gradient(90deg,#ffffff00,#ffffffa8 55%)}
+.category-card.ai{background:linear-gradient(110deg,#d9e9ff,#f8faff)}
+.category-card.channels{background:linear-gradient(110deg,#d9e4ff,#f8f7ff)}
+.category-art{width:43%;height:150px;position:absolute;left:0;bottom:0;display:grid;place-items:center;color:#fff}
+.category-art .orb{width:130px;height:130px;border-radius:35px;display:grid;place-items:center;background:linear-gradient(145deg,#0d4c9d,#061b3b);font-size:56px;box-shadow:0 18px 25px #0c2b5a44;transform:rotate(-8deg)}
+.category-card.channels .orb{background:linear-gradient(145deg,#6953df,#172f80)}
+.category-content{position:relative;z-index:2;margin-right:auto;text-align:right;max-width:62%}
+.category-content h2{font-size:25px;font-weight:900;color:#10264b;margin-bottom:3px}
+.category-content p{font-size:17px;font-weight:800;color:#243c60;line-height:1.55}
+.category-content small{display:block;color:#5b6f8d;font-size:13px;font-weight:700;margin-top:3px}
+.pill-link{display:inline-flex;margin-top:12px;background:linear-gradient(135deg,#155fbe,#0b3678);color:white;padding:9px 24px;border-radius:999px;font-weight:900;font-size:14px;box-shadow:0 7px 14px #123f7c2b}
+
+/* Products */
+.section-heading{text-align:center;margin:24px 0 17px}
+.section-heading h2{font-size:30px;font-weight:900;color:#10264b}
+.section-heading h2 span{color:#1b63c3}
+.section-heading p{font-size:14px;color:var(--muted);font-weight:700;margin-top:3px}
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.product-card{background:rgba(255,255,255,.92);border:1px solid #dce5f1;border-radius:20px;min-height:132px;padding:12px;display:flex;align-items:center;gap:13px;box-shadow:0 8px 22px #173d7010;transition:.2s}
+.product-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#a9c9f4}
+.product-thumb{width:92px;height:92px;flex:0 0 92px;border-radius:16px;display:grid;place-items:center;color:white;font-size:35px;font-weight:900;overflow:hidden;background:linear-gradient(145deg,#111827,#050b16);box-shadow:inset 0 0 0 1px #ffffff22}
+.product-thumb img{width:100%;height:100%;object-fit:cover}
+.product-info{min-width:0;flex:1}
+.product-info h3{font-size:16px;font-weight:900;line-height:1.35;color:#132849}
+.price{font-size:17px;font-weight:900;color:#1458ad;margin:5px 0 8px;direction:ltr;text-align:right}
+.order-btn{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1768d0,#0b428e);color:white;border:0;border-radius:999px;padding:8px 20px;font-weight:900;font-size:13px;min-width:120px}
+.order-btn:hover{filter:brightness(1.1)}
+.more-products{text-align:center;margin:18px 0 30px}
+.more-products a{display:inline-flex;padding:10px 24px;border:1px solid #b9cce6;color:#174f9b;border-radius:999px;font-weight:900;background:#fff}
+
+/* Benefits */
+.benefits{padding:20px 0 35px}
+.benefit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.benefit{background:#fff;border:1px solid var(--line);border-radius:17px;padding:18px 12px;text-align:center;box-shadow:0 8px 20px #193a6910}
+.benefit-icon{width:47px;height:47px;margin:0 auto 8px;border-radius:15px;background:#e8f2ff;color:#1559b4;display:grid;place-items:center;font-size:23px}
+.benefit h3{font-size:16px;font-weight:900}
+.benefit p{font-size:12px;color:var(--muted);font-weight:700;margin-top:3px}
+
+/* How / payment / footer */
+.how{padding:36px 0 45px;background:#f0f5fc}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center}
+.step-number{width:52px;height:52px;border-radius:17px;margin:auto auto 10px;background:linear-gradient(135deg,#2679e3,#0d438e);color:white;display:grid;place-items:center;font-size:22px;font-weight:900}
+.step h3{font-size:18px;font-weight:900}.step p{font-size:13px;color:var(--muted);font-weight:700;margin-top:4px}
+.trust-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:28px 0}
+.trust-box{border-radius:20px;padding:22px;background:white;border:1px solid var(--line);box-shadow:0 8px 22px #173d7010}
+.trust-box h3{font-size:20px;font-weight:900;margin-bottom:12px;text-align:center}
+.review-stars{text-align:center;color:#f2ad27;font-size:22px;letter-spacing:3px}
+.review-text{text-align:center;font-weight:700;color:#42536d;margin-top:7px}
+.review-name{text-align:center;color:#1558ae;font-size:13px;font-weight:900;margin-top:8px}
+.payments{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+.pay-chip{padding:10px 15px;border:1px solid #dce5f1;border-radius:12px;background:#f8fbff;font-size:13px;font-weight:900;color:#314663}
+footer{background:linear-gradient(115deg,#061a38,#0b3977);color:#fff;padding:35px 0 20px;text-align:center}
+.footer-cta{border:1px solid #ffffff20;border-radius:23px;padding:24px 18px;background:radial-gradient(ellipse at 50% 0%,#1a65ba88,transparent 65%),#082653}
+.footer-cta h2{font-size:28px;font-weight:900}
+.footer-cta p{color:#c5dcff;font-weight:700;margin:4px 0 15px}
+.footer-cta .whatsapp-btn{padding:12px 28px}
+.footer-bottom{border-top:1px solid #ffffff24;margin-top:25px;padding-top:15px;color:#b8cce9;font-size:13px}
+.floating-wa{position:fixed;bottom:20px;right:20px;z-index:90;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#13ad60;color:white;font-size:29px;box-shadow:0 10px 24px #07894b55;border:3px solid white}
+
+/* Responsive */
+@media(max-width:1000px){
+ .nav-links{gap:16px}.products-grid{grid-template-columns:repeat(2,1fr)}
+ .hero-inner{grid-template-columns:1fr 1fr}.hero h1{font-size:48px}
+}
+@media(max-width:760px){
+ header{height:68px}.nav{gap:10px}.brand{font-size:19px}.brand-mark{width:38px;height:38px}
+ .nav-links,.header-actions>.whatsapp-btn{display:none}.menu-btn{display:grid}
+ .mobile-menu{top:68px}
+ .container{width:min(100% - 28px,620px)}
+ .hero{background:linear-gradient(180deg,#f7eee8 0%,#fff8f1 56%,#0b2b5c 56%,#061b3c 100%)}
+ .hero-inner{display:flex;flex-direction:column-reverse;gap:0;padding:0 0 20px}
+ .hero-copy{width:100%;padding:28px 5px 10px;text-align:center}
+ .hero h1{font-size:clamp(35px,9vw,48px)}
+ .hero-copy>p{font-size:16px;margin:10px 0 15px}
+ .search-box{margin:auto;max-width:540px}
+ .hero-note{font-size:12px}
+ .hero-visual{width:100%;height:235px}
+ .device-scene{height:205px;width:min(100%,440px)}
+ .laptop{height:155px;width:67%;border-width:7px;border-bottom-width:13px}
+ .screen-orbit{width:95px;height:95px;font-size:45px;top:35px}
+ .floating-app{width:58px;height:58px;border-radius:15px;font-size:20px}
+ .app-netflix{font-size:34px}.app-ai{font-size:27px}
+ .controller{width:95px;height:55px;right:22%;bottom:0}
+ .category-grid{grid-template-columns:1fr;gap:13px}
+ .category-card{min-height:150px;padding:16px}
+ .category-content h2{font-size:21px}.category-content p{font-size:15px}
+ .category-art{height:125px;width:40%}.category-art .orb{width:105px;height:105px;font-size:44px}
+ .section-heading h2{font-size:25px}
+ .product-card{padding:9px;gap:9px;min-height:112px}
+ .product-thumb{width:74px;height:74px;flex-basis:74px;font-size:28px}
+ .product-info h3{font-size:14px}.price{font-size:15px;margin:3px 0 6px}
+ .order-btn{min-width:0;padding:7px 14px;font-size:12px}
+ .benefit-grid{grid-template-columns:repeat(2,1fr)}
+ .steps{grid-template-columns:1fr;gap:11px}
+ .trust-row{grid-template-columns:1fr}
+ .footer-cta h2{font-size:23px}
+}
+@media(max-width:390px){
+ .products-grid{grid-template-columns:1fr}
+ .product-card{min-height:105px}
+ .category-content{max-width:65%}
+ .category-content h2{font-size:19px}
+ .category-content p{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="container nav">
+  <a class="brand" href="#">
+   <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c5-1 8-5 11-10l2 5 5-2-4 9-5-2-3 5-2-5z"/></svg></span>
+   <span>Engzni <span>Halan</span></span>
+  </a>
+  <nav class="nav-links">
+   <a href="#all-products">المنتجات</a><a href="#categories">الأقسام</a><a href="#benefits">مميزاتنا</a><a href="#how">طريقة الطلب</a>
+  </nav>
+  <div class="header-actions">
+   <a class="whatsapp-btn" href="https://wa.me/201000000000?text=عايز%20أطلب%20من%20Engzni%20Halan" target="_blank" rel="noopener">◉ اطلب من واتساب</a>
+   <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+  </div>
+ </div>
+ <nav class="mobile-menu" id="mobileMenu">
+  <a href="#all-products">المنتجات</a><a href="#categories">الأقسام</a><a href="#benefits">مميزاتنا</a><a href="#how">طريقة الطلب</a>
+  <a href="https://wa.me/201000000000" target="_blank" rel="noopener">اطلب الآن على واتساب</a>
+ </nav>
+</header>
+
+<main>
+<section class="hero">
+ <div class="container hero-inner">
+  <div class="hero-visual" aria-hidden="true">
+   <div class="visual-glow"></div>
+   <div class="device-scene">
+    <div class="laptop"><div class="screen-orbit">✦</div></div>
+    <div class="floating-app app-netflix">N</div>
+    <div class="floating-app app-ai">✳</div>
+    <div class="floating-app app-game">PUBG</div>
+    <div class="controller"></div>
+   </div>
+  </div>
+  <div class="hero-copy">
+   <div class="eyebrow">⚡ خدمات رقمية وتسليم سريع</div>
+   <h1>انجزني <span>حالاً</span><br>متخليش عميل يستناك</h1>
+   <p>اشتراكات وخدمات رقمية بأفضل الأسعار</p>
+   <form class="search-box" id="searchForm">
+    <input id="searchInput" type="search" placeholder="ابحث عن ألعاب، اشتراكات، ذكاء اصطناعي..." aria-label="ابحث في المنتجات">
+    <button type="submit">بحث</button>
+   </form>
+   <div class="hero-note">أدوات AI • اشتراكات قنوات • شحن ألعاب</div>
+  </div>
+ </div>
+</section>
+
+<section class="categories container" id="categories">
+ <div class="category-grid">
+  <a class="category-card ai" href="fol2.html?category=ادوات%20AI">
+   <div class="category-art"><div class="orb">✳</div></div>
+   <div class="category-content">
+    <h2>اشتراكات الذكاء الاصطناعي</h2>
+    <p>ChatGPT - Gemini - Claude</p><small>القوة لأقوى نماذج AI</small>
+    <span class="pill-link">شوف أدوات AI</span>
+   </div>
+  </a>
+  <a class="category-card channels" href="fol2.html?category=قنوات">
+   <div class="category-art"><div class="orb">▶</div></div>
+   <div class="category-content">
+    <h2>اشتراكات القنوات</h2>
+    <p>Netflix - beIN Sport</p><small>وكل القنوات في مكان واحد</small>
+    <span class="pill-link">شوف القنوات</span>
+   </div>
+  </a>
+ </div>
+</section>
+
+<section class="container" id="all-products">
+ <div class="section-heading">
+  <h2>المنتجات <span>الأكثر طلباً</span></h2>
+  <p>اختيارات العملاء بأفضل الأسعار</p>
+ </div>
+ <div class="products-grid">
+  <article class="product-card" data-search="netflix نتفلكس اشتراك قنوات">
+   <div class="product-thumb"><img src="nel.jpg" alt="Netflix" onerror="this.style.display='none';this.parentElement.textContent='N';this.parentElement.style.color='#ef233c'"></div>
+   <div class="product-info"><h3>Netflix باقات</h3><div class="price">499 EGP</div><a class="order-btn" href="fol2.html?category=قنوات">اطلب الآن</a></div>
+  </article>
+  <article class="product-card" data-search="pubg ببجي شدات العاب">
+   <div class="product-thumb"><img src="Gg.jpg" alt="PUBG" onerror="this.style.display='none';this.parentElement.textContent='PUBG'"></div>
+   <div class="product-info"><h3>شحن شدات PUBG-M</h3><div class="price">50 EGP</div><a class="order-btn" href="fol2.html?category=العاب">اطلب الآن</a></div>
+  </article>
+  <article class="product-card" data-search="claude كلاود ذكاء اصطناعي ai">
+   <div class="product-thumb"><img src="cla.jpg" alt="Claude Pro" onerror="this.style.display='none';this.parentElement.textContent='AI'"></div>
+   <div class="product-info"><h3>Claude Pro</h3><div class="price">899 EGP</div><a class="order-btn" href="fol2.html?category=ادوات%20AI">اطلب الآن</a></div>
+  </article>
+  <article class="product-card" data-search="bein بين سبورت قنوات">
+   <div class="product-thumb"><img src="bein.jpg" alt="beIN Sport" onerror="this.style.display='none';this.parentElement.textContent='beIN'"></div>
+   <div class="product-info"><h3>اشتراك beIN Sport</h3><div class="price">1199 جنيه</div><a class="order-btn" href="fol2.html?category=قنوات">اطلب الآن</a></div>
+  </article>
+  <article class="product-card" data-search="chatgpt شات جي بي تي ai">
+   <div class="product-thumb"><img src="Gat.jpg" alt="ChatGPT" onerror="this.style.display='none';this.parentElement.textContent='✳'"></div>
+   <div class="product-info"><h3>ChatGPT Plus</h3><div class="price">749 جنيه</div><a class="order-btn" href="fol2.html?category=ادوات%20AI">اطلب الآن</a></div>
+  </article>
+  <article class="product-card" data-search="gemini جيمناي ai">
+   <div class="product-thumb"><img src="Gemy.jpg" alt="Gemini" onerror="this.style.display='none';this.parentElement.textContent='✦'"></div>
+   <div class="product-info"><h3>Gemini Pro</h3><div class="price">699 جنيه</div><a class="order-btn" href="fol2.html?category=ادوات%20AI">اطلب الآن</a></div>
+  </article>
+  <article class="product-card" data-search="free fire فري فاير جواهر العاب">
+   <div class="product-thumb"><img src="freefire.jpg" alt="Free Fire" onerror="this.style.display='none';this.parentElement.textContent='FF'"></div>
+   <div class="product-info"><h3>Free Fire شحن الآن</h3><div class="price">299 جنيه</div><a class="order-btn" href="fol2.html?category=العاب">اطلب الآن</a></div>
+  </article>
+  <article class="product-card" data-search="crossfire كروس فاير العاب">
+   <div class="product-thumb"><img src="crossfire.jpg" alt="CrossFire" onerror="this.style.display='none';this.parentElement.textContent='CF'"></div>
+   <div class="product-info"><h3>CrossFire شحن</h3><div class="price">من 35 جنيه</div><a class="order-btn" href="fol2.html?category=العاب">اطلب الآن</a></div>
+  </article>
+ </div>
+ <div class="more-products"><a href="fol2.html">عرض كل المنتجات ←</a></div>
+</section>
+
+<section class="benefits container" id="benefits">
+ <div class="section-heading"><h2>ليه تختار <span>Engzni Halan</span>؟</h2><p>خدمات رقمية تساعدك تنجز من غير تعطيل</p></div>
+ <div class="benefit-grid">
+  <div class="benefit"><div class="benefit-icon">◈</div><h3>أسعار مناسبة</h3><p>أفضل سعر مقابل الخدمة</p></div>
+  <div class="benefit"><div class="benefit-icon">⚡</div><h3>سرعة في التفعيل</h3><p>تنفيذ سريع لطلبك</p></div>
+  <div class="benefit"><div class="benefit-icon">♢</div><h3>أمان وخصوصية</h3><p>اهتمام بتفاصيل طلبك</p></div>
+  <div class="benefit"><div class="benefit-icon">☏</div><h3>دعم فني</h3><p>متابعة ومساعدة وقت الحاجة</p></div>
+ </div>
+</section>
+
+<section class="how" id="how">
+ <div class="container">
+  <div class="section-heading"><h2>إزاي <span>تطلب</span>؟</h2><p>٣ خطوات بسيطة وخدمتك جاهزة</p></div>
+  <div class="steps">
+   <div class="step"><div class="step-number">1</div><h3>اختار خدمتك</h3><p>تصفح أدوات AI أو القنوات أو شحن الألعاب</p></div>
+   <div class="step"><div class="step-number">2</div><h3>أكد طلبك</h3><p>اختار المنتج وتواصل معانا لتأكيد التفاصيل</p></div>
+   <div class="step"><div class="step-number">3</div><h3>استلم خدمتك</h3><p>تابع طلبك واستلم الخدمة بعد التأكيد</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="container trust-row">
+ <div class="trust-box">
+  <h3>آراء عملائنا</h3><div class="review-stars">★★★★★</div>
+  <p class="review-text" id="reviewText">"طلبت ChatGPT ووصلني على طول، تعامل راقي وأسعار ممتازة"</p>
+  <p class="review-name" id="reviewName">عميل من مصر 🇪🇬</p>
+ </div>
+ <div class="trust-box">
+  <h3>طرق الدفع المتاحة</h3>
+  <div class="payments"><span class="pay-chip">فودافون كاش</span><span class="pay-chip">فوري</span><span class="pay-chip">Visa</span><span class="pay-chip">Mastercard</span></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-cta">
+   <h2>جاهز تبدأ؟ اطلب دلوقتي</h2>
+   <p>متخليش عميل يستناك. تواصل معانا وهنساعدك تنجز طلبك</p>
+   <a class="whatsapp-btn" href="https://wa.me/201000000000?text=عايز%20أطلب%20من%20Engzni%20Halan" target="_blank" rel="noopener">◉ اطلب الآن على واتساب</a>
+  </div>
+  <div class="footer-bottom">Engzni Halan © 2026 - متخليش عميل يستناك</div>
+ </div>
+</footer>
+<a class="floating-wa" href="https://wa.me/201000000000?text=أهلاً،%20عايز%20استفسر%20عن%20Engzni%20Halan" target="_blank" rel="noopener" aria-label="تواصل على واتساب">◉</a>
+
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const mobileMenu=document.getElementById('mobileMenu');
+menuBtn.addEventListener('click',()=>{
+ const opened=mobileMenu.classList.toggle('open');
+ menuBtn.setAttribute('aria-expanded',String(opened));
+ menuBtn.textContent=opened?'✕':'☰';
+});
+mobileMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+ mobileMenu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';
+}));
+
+function normalize(value){
+ return (value||'').toLowerCase().trim()
+ .replace(/[أإآا]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+}
+document.getElementById('searchForm').addEventListener('submit',event=>{
+ event.preventDefault();
+ const q=normalize(document.getElementById('searchInput').value);
+ if(!q)return;
+ const cards=[...document.querySelectorAll('.product-card')];
+ const match=cards.find(card=>normalize(card.dataset.search).includes(q));
+ if(match){match.scrollIntoView({behavior:'smooth',block:'center'});match.animate([{outline:'3px solid #2d7ee8'},{outline:'0 solid transparent'}],{duration:1300});return;}
+ if(/لعب|ببج|pubg|free|fire|شدات|جواهر|cross/.test(q))location.href='fol2.html?category=العاب';
+ else if(/قن|netflix|bein|افلام|مسلسلات/.test(q))location.href='fol2.html?category=قنوات';
+ else if(/ai|ذكاء|chat|gemini|claude|شات/.test(q))location.href='fol2.html?category=ادوات%20AI';
+ else document.getElementById('all-products').scrollIntoView({behavior:'smooth'});
+});
+
+const reviews=[
+ ['"طلبت ChatGPT ووصلني على طول، تعامل راقي وأسعار ممتازة"','عميل من مصر 🇪🇬'],
+ ['"شحنت شدات ببجي وكانت تجربة سهلة"','عميل من مصر 🇪🇬'],
+ ['"التواصل كان سريع والخدمة وصلت بعد تأكيد الطلب"','عميل من السعودية 🇸🇦']
+];
+let reviewIndex=0;
+setInterval(()=>{
+ reviewIndex=(reviewIndex+1)%reviews.length;
+ document.getElementById('reviewText').textContent=reviews[reviewIndex][0];
+ document.getElementById('reviewName').textContent=reviews[reviewIndex][1];
+},5000);
+</script>
+</body>
+</html>
