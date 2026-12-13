@@ -90,16 +90,18 @@ btn.onclick = function() {
   }
 };
 
-// ===== Auto Refresh - شغال في الخلفية =====
-function refreshAd(id, baseUrl) {
-  var f = document.getElementById(id);
-  if (f) {
-    f.src = baseUrl + '&r=' + Date.now();
-  }
+// ===== Auto Refresh - النسخة القوية =====
+function refreshAd(id) {
+  var old = document.getElementById(id);
+  if (!old) return;
+  var fresh = old.cloneNode(true);
+  fresh.src = '//acceptable.a-ads.com/2465331/?size=Adaptive&rand=' + Date.now() + Math.floor(Math.random()*99999);
+  old.parentNode.replaceChild(fresh, old);
+  fresh.id = id;
 }
-setInterval(function(){ refreshAd('ad1', '//acceptable.a-ads.com/2465331/?size=Adaptive'); }, 30000);
-setInterval(function(){ refreshAd('ad2', '//acceptable.a-ads.com/2465331/?size=Adaptive'); }, 35000);
-setInterval(function(){ refreshAd('ad3', '//acceptable.a-ads.com/2465331/?size=Adaptive'); }, 40000);
+setInterval(function(){ refreshAd('ad1'); }, 30000);
+setInterval(function(){ refreshAd('ad2'); }, 35000);
+setInterval(function(){ refreshAd('ad3'); }, 40000);
 </script>
 
 <!-- Evadav Popunder -->
@@ -110,4 +112,4 @@ setInterval(function(){ refreshAd('ad3', '//acceptable.a-ads.com/2465331/?size=A
 <script data-cfasync="false" src="https://bauval.org/14/0a9af9259a250cea3da181b4ce363855"></script>
 
 </body>
-  </html>
+</html>
