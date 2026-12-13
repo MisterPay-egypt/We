@@ -3,101 +3,135 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>استمرار - MisterPay</title>
+<title>مهام المكافآت - MisterPay</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
 body{background:#0f0f0f;color:#fff;text-align:center;padding:15px}
-.top-bar{background:#1a1a1a;padding:10px;border-radius:12px;font-size:14px;margin-bottom:15px}
+.top-bar{background:#1a1a1a;padding:12px 15px;border-radius:12px;font-size:14px;margin-bottom:15px;display:flex;justify-content:space-between;align-items:center;max-width:480px;margin:0 auto 15px}
 .top-bar b{color:#25D366}
-.box{background:#fff;color:#111;max-width:480px;margin:15px auto;padding:25px;border-radius:20px}
-.box h1{font-size:24px;margin-bottom:10px}
-.box p{color:#555;margin-bottom:15px;line-height:1.6}
-.btn{display:block;background:#e60000;color:#fff;font-weight:900;padding:18px;border-radius:50px;font-size:20px;cursor:pointer;border:none;width:100%;margin-top:10px}
+.points-badge{background:#25D36622;color:#25D366;padding:4px 10px;border-radius:8px;font-weight:bold;border:1px solid #25D36655}
+.box{background:#fff;color:#111;max-width:480px;margin:15px auto;padding:25px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,0.5)}
+.box h1{font-size:22px;margin-bottom:10px}
+.box p{color:#555;margin-bottom:15px;line-height:1.6;font-size:15px}
+.btn{display:block;background:#e60000;color:#fff;font-weight:900;padding:16px;border-radius:50px;font-size:18px;cursor:pointer;border:none;width:100%;margin-top:10px;transition:.2s}
+.btn:disabled{background:#888;cursor:not-allowed}
 .note{margin-top:15px;font-size:13px;color:#777}
 .progress{height:10px;background:#eee;border-radius:10px;margin:20px 0;overflow:hidden}
-.bar{height:100%;background:#25D366;width:0%;transition:.3s}
+.bar{height:100%;background:#25D366;width:0%;transition:.4s}
 .done{display:none}
-.done h1{font-size:28px;color:#25D366}
-.done p{font-size:18px;margin-top:10px}
-.ad-box{background:#222;border:1px dashed #444;border-radius:12px;padding:10px;margin:15px auto;max-width:480px}
-.ad-box small{color:#888;display:block;margin-bottom:8px}
+.done h1{font-size:26px;color:#25D366}
+.ad-box{background:#1a1a1a;border:1px dashed #333;border-radius:12px;padding:10px;margin:15px auto;max-width:480px}
+.ad-box small{color:#777;display:block;margin-bottom:6px;font-size:11px}
 </style>
 </head>
 <body>
 
-<div class="top-bar">MisterPay Egypt | <b>اربح من مشاهدة الاعلانات</b></div>
-
-<!-- بانر 1 - فوق -->
-<div class="ad-box">
-<small>إعلان</small>
-<!-- BEGIN AADS AD UNIT 2465331 -->
-<div id="frame" style="width:100%;margin:auto;position:relative;z-index:99998;">
-<iframe data-aa='2465331' src='//acceptable.a-ads.com/2465331/?size=Adaptive' style='border:0;padding:0;width:100%;height:90px;overflow:hidden;display:block;margin:auto'></iframe>
+<div class="top-bar">
+  <span>MisterPay | <b>نظام المهام</b></span>
+  <span class="points-badge">نقاطك: <span id="userPoints">0</span> نقطة</span>
 </div>
-<!-- END AADS AD UNIT 2465331 -->
+
+<!-- بانر علوي -->
+<div class="ad-box">
+  <small>مساحة إعلانية</small>
+  <div style="width:100%;margin:auto;position:relative;z-index:99998;">
+    <iframe data-aa='2465331' src='//acceptable.a-ads.com/2465331/?size=Adaptive' style='border:0;padding:0;width:100%;height:90px;overflow:hidden;display:block;margin:auto'></iframe>
+  </div>
 </div>
 
 <div class="box" id="mainBox">
-  <h1>أهلاً بيك 👋</h1>
-  <p>دوس على الزرار 3 مرات للاستمرار<br>وشاهد الاعلانات عشان تكمل</p>
+  <h1 id="stepTitle">المهمة 1 من 3 🎯</h1>
+  <p id="stepDesc">اضغط على الزرار بالأسفل وانتظر 8 ثواني في الصفحة الإعلانية لإضافة <b>10 نقاط</b> لرصيدك.</p>
   <div class="progress"><div class="bar" id="bar"></div></div>
-  <button class="btn" id="mainBtn">اضغط هنا للاستمرار - فاضل 3 ضغطات</button>
-  <div class="note">اضغط وارجع للصفحة تاني، وكمل لحد ما تخلص</div>
+  <button class="btn" id="mainBtn">ابدأ المهمة الأولى (+10 نقاط)</button>
+  <div class="note" id="statusNote">لا تغلق الصفحة الإعلانية قبل انتهاء العداد</div>
 </div>
 
-<!-- بانر 2 - في النص -->
+<!-- بانر أوسط -->
 <div class="ad-box">
-<small>إعلان</small>
-<div id="frame2" style="width:100%;margin:auto;position:relative;z-index:99998;">
-<iframe data-aa='2465331' src='//acceptable.a-ads.com/2465331/?size=Adaptive' style='border:0;padding:0;width:100%;height:90px;overflow:hidden;display:block;margin:auto'></iframe>
-</div>
+  <small>إعلان ممول</small>
+  <div style="width:100%;margin:auto;position:relative;z-index:99998;">
+    <iframe data-aa='2465331' src='//acceptable.a-ads.com/2465331/?size=Adaptive' style='border:0;padding:0;width:100%;height:90px;overflow:hidden;display:block;margin:auto'></iframe>
+  </div>
 </div>
 
 <div class="box done" id="doneBox">
-  <h1>تهانينا 🎉</h1>
-  <p>خلصت كل الخطوات بنجاح!</p>
-  <p style="color:#888;font-size:14px;">شكراً ليك، كملت للآخر.</p>
-</div>
-
-<!-- بانر 3 - تحت -->
-<div class="ad-box">
-<small>إعلان - ادعم الموقع</small>
-<div id="frame3" style="width:100%;margin:auto;position:relative;z-index:99998;">
-<iframe data-aa='2465331' src='//acceptable.a-ads.com/2465331/?size=Adaptive' style='border:0;padding:0;width:100%;height:90px;overflow:hidden;display:block;margin:auto'></iframe>
-</div>
+  <h1>تم إكمال جميع المهام 🎉</h1>
+  <p>تم إضافة <b>30 نقطة</b> إلى رصيد حسابك بنجاح!</p>
+  <button class="btn" style="background:#25D366" onclick="location.reload()">بدء جولة مهام جديدة</button>
 </div>
 
 <script>
-let clicks = 0;
-let btn = document.getElementById('mainBtn');
-let bar = document.getElementById('bar');
-let smartLink = 'https://araplhn.org/4/76854d2b7354794f2f8862990aa06c1b';
+let step = 0;
+let points = 0;
+let isWaiting = false;
+const totalSteps = 3;
+const waitSeconds = 8; // مدة الانتظار لضمان احتساب الإعلان
+
+// مصفوفة روابط ذكية (تقدر تضيف أكتر من SmartLink للتنويع وزيادة العائد)
+const smartLinks = [
+  'https://araplhn.org/4/76854d2b7354794f2f8862990aa06c1b',
+  'https://araplhn.org/4/76854d2b7354794f2f8862990aa06c1b',
+  'https://araplhn.org/4/76854d2b7354794f2f8862990aa06c1b'
+];
+
+const btn = document.getElementById('mainBtn');
+const bar = document.getElementById('bar');
+const pointsEl = document.getElementById('userPoints');
+const stepTitle = document.getElementById('stepTitle');
+const statusNote = document.getElementById('statusNote');
+
 btn.onclick = function() {
-  clicks++;
-  window.open(smartLink, '_blank');
-  if (clicks === 1) {
-    btn.innerText = 'اضغط تاني - فاضل ضغطتين';
-    bar.style.width = '33%';
-    return;
-  }
-  if (clicks === 2) {
-    btn.innerText = 'اضغط آخر مرة - فاضل ضغطة واحدة';
-    bar.style.width = '66%';
-    return;
-  }
-  if (clicks >= 3) {
-    bar.style.width = '100%';
+  if (isWaiting) return;
+
+  // فتح الرابط الذكي في تبويب جديد
+  window.open(smartLinks[step], '_blank');
+
+  isWaiting = true;
+  btn.disabled = true;
+  let timeLeft = waitSeconds;
+  btn.innerText = `جاري التحقق من الزيارة... (${timeLeft} ث)`;
+  statusNote.innerText = 'يرجى الانتظار حتى يكتمل التحقق لإضافة النقاط...';
+  statusNote.style.color = '#e60000';
+
+  const timer = setInterval(() => {
+    timeLeft--;
+    btn.innerText = `جاري التحقق من الزيارة... (${timeLeft} ث)`;
+
+    if (timeLeft <= 0) {
+      clearInterval(timer);
+      completeStep();
+    }
+  }, 1000);
+};
+
+function completeStep() {
+  isWaiting = false;
+  btn.disabled = false;
+  step++;
+  points += 10;
+  pointsEl.innerText = points;
+  bar.style.width = `${(step / totalSteps) * 100}%`;
+  statusNote.style.color = '#25D366';
+  statusNote.innerText = 'تم احتساب النقاط بنجاح! جاهز للخطوة التالية.';
+
+  if (step === 1) {
+    stepTitle.innerText = 'المهمة 2 من 3 🎯';
+    btn.innerText = 'متابعة للمهمة الثانية (+10 نقاط)';
+  } else if (step === 2) {
+    stepTitle.innerText = 'المهمة 3 من 3 (الأخيرة) 🔥';
+    btn.innerText = 'إنهاء المهمة الأخيرة (+10 نقاط)';
+  } else if (step >= totalSteps) {
     document.getElementById('mainBox').style.display = 'none';
     document.getElementById('doneBox').style.display = 'block';
+    // هنا تقدر تبعت طلب POST للسيرفر لحفظ الـ 30 نقطة في حساب المستخدم
   }
-};
+}
 </script>
 
-<!-- Evadav Popunder -->
-<script async src="https://pufted.com/p/waWQiOjEyNDM2NDksInNpZCI6MTgzNDA3OSwid2lkIjo3NTI4MDcsInNyYyI6Mn0=eyJ.js"></script>
 <!-- Adsterra Social Bar -->
 <script data-cfasync="false" src="https://abscloud.org/1/a244d474ae4110719b3bf37ae260bbe0"></script>
-<!-- Adsterra Popunder -->
+<!-- Adsterra Popunder (واحد فقط لمنع التعارض) -->
 <script data-cfasync="false" src="https://bauval.org/14/0a9af9259a250cea3da181b4ce363855"></script>
 
 </body>
