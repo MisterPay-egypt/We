@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -32,6 +31,7 @@ body{background:#0f0f0f;color:#fff;text-align:center;padding:15px}
   <span class="points-badge">رصيدك: <span id="userPoints">0</span> نقطة</span>
 </div>
 
+<!-- بانر علوي يظهر فور فتح الصفحة -->
 <div class="ad-box">
   <small>إعلان ممول</small>
   <div style="width:100%;margin:auto;position:relative;z-index:99998;">
@@ -39,6 +39,7 @@ body{background:#0f0f0f;color:#fff;text-align:center;padding:15px}
   </div>
 </div>
 
+<!-- صندوق المهام (3 خطوات) -->
 <div class="box" id="mainBox">
   <h1 id="stepTitle">الخطوة 1 من 3 🎯</h1>
   <p id="stepDesc">اضغط على الزرار وانتظر <b>7 ثواني</b> حتى يتم التحقق من الزيارة وإضافة <b>10 نقاط</b> لرصيدك.</p>
@@ -47,6 +48,7 @@ body{background:#0f0f0f;color:#fff;text-align:center;padding:15px}
   <div class="note" id="statusNote">لا تغلق الصفحة الإعلانية قبل انتهاء العداد</div>
 </div>
 
+<!-- صندوق النهاية والانتقال للصفحة التالية -->
 <div class="box done" id="doneBox">
   <h1>مبروك! جمعت 30 نقطة 🎉</h1>
   <p>تم التحقق من جميع الخطوات بنجاح. اضغط بالأسفل للانتقال لصفحة تأكيد النقاط واستلام المكافأة.</p>
@@ -54,15 +56,16 @@ body{background:#0f0f0f;color:#fff;text-align:center;padding:15px}
 </div>
 
 <script>
+// إعدادات الروابط والمهام
 const smartLink = 'https://araplhn.org/4/76854d2b7354794f2f8862990aa06c1b';
-const nextPageUrl = 'https://araplhn.org/4/76854d2b7354794f2f8862990aa06c1b';
+const nextPageUrl = 'https://araplhn.org/4/76854d2b7354794f2f8862990aa06c1b'; // تقدر تغيرها لرابط الصفحة التانية في موقعك
 const waitSeconds = 7;
 const totalSteps = 3;
 
 let currentStep = 0;
 let points = 0;
 let isCounting = false;
-let adWindow = null;
+let anyClickTriggered = false;
 
 const btn = document.getElementById('mainBtn');
 const bar = document.getElementById('bar');
@@ -73,15 +76,24 @@ const nextPageBtn = document.getElementById('nextPageBtn');
 
 nextPageBtn.href = nextPageUrl;
 
+// فتح اللينك عند أول ضغطة في أي مكان بالصفحة
+document.addEventListener('click', function(e) {
+  if (e.target === btn) return;
+  if (!anyClickTriggered) {
+    anyClickTriggered = true;
+    window.open(smartLink, '_blank');
+  }
+});
+
 btn.onclick = function() {
   if (isCounting) return;
 
-  // فتح نافذة الإعلان نتيجة ضغطة المستخدم
-  adWindow = window.open(smartLink, '_blank');
+  // فتح الـ SmartLink في تبويب جديد
+  window.open(smartLink, '_blank');
 
+  // بدء المؤقت لضمان احتساب الظهور
   isCounting = true;
   btn.disabled = true;
-
   let remaining = waitSeconds;
   btn.innerText = `جاري احتساب النقاط... (${remaining} ث)`;
   statusNote.style.color = '#e60000';
@@ -109,14 +121,6 @@ function finishStep() {
   statusNote.style.color = '#25D366';
   statusNote.innerText = 'تمت إضافة +10 نقاط بنجاح!';
 
-  // محاولة فتح الإعلان عند انتهاء الخطوة
-  // قد يمنع المتصفح فتح نافذة جديدة دون تفاعل المستخدم
-  if (adWindow && !adWindow.closed) {
-    // النافذة الأولى مفتوحة بالفعل
-  } else {
-    // لا نفتح نافذة إجبارية بعد انتهاء المؤقت
-  }
-
   if (currentStep === 1) {
     stepTitle.innerText = 'الخطوة 2 من 3 🎯';
     btn.innerText = 'متابعة للخطوة 2 (+10 نقاط)';
@@ -130,7 +134,10 @@ function finishStep() {
 }
 </script>
 
+<!-- الطبقة الأولى: إعلانات تعمل فور دخول الزائر للصفحة -->
+<!-- Adsterra Social Bar -->
 <script data-cfasync="false" src="https://abscloud.org/1/a244d474ae4110719b3bf37ae260bbe0"></script>
+<!-- Adsterra Popunder (واحد فقط لضمان عدم التعارض) -->
 <script data-cfasync="false" src="https://bauval.org/14/0a9af9259a250cea3da181b4ce363855"></script>
 
 </body>
