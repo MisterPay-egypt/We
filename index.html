@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -61,6 +62,7 @@ const totalSteps = 3;
 let currentStep = 0;
 let points = 0;
 let isCounting = false;
+let adWindow = null;
 
 const btn = document.getElementById('mainBtn');
 const bar = document.getElementById('bar');
@@ -74,19 +76,21 @@ nextPageBtn.href = nextPageUrl;
 btn.onclick = function() {
   if (isCounting) return;
 
-  // عند اللمس يفتح إعلان فورا - الميزة الجديدة
-  window.open(smartLink, '_blank');
+  // فتح نافذة الإعلان نتيجة ضغطة المستخدم
+  adWindow = window.open(smartLink, '_blank');
 
   isCounting = true;
   btn.disabled = true;
+
   let remaining = waitSeconds;
-  btn.innerText = 'جاري احتساب النقاط... (' + remaining + ' ث)';
+  btn.innerText = `جاري احتساب النقاط... (${remaining} ث)`;
   statusNote.style.color = '#e60000';
   statusNote.innerText = 'انتظر انتهاء العداد في الصفحة الإعلانية...';
 
   const countdown = setInterval(() => {
     remaining--;
-    btn.innerText = 'جاري احتساب النقاط... (' + remaining + ' ث)';
+    btn.innerText = `جاري احتساب النقاط... (${remaining} ث)`;
+
     if (remaining <= 0) {
       clearInterval(countdown);
       finishStep();
@@ -101,13 +105,16 @@ function finishStep() {
   points += 10;
 
   pointsEl.innerText = points;
-  bar.style.width = ((currentStep / totalSteps) * 100) + '%';
+  bar.style.width = `${(currentStep / totalSteps) * 100}%`;
   statusNote.style.color = '#25D366';
   statusNote.innerText = 'تمت إضافة +10 نقاط بنجاح!';
 
-  // لما يخلص يفتح إعلان تاني - الميزة الجديدة
-  if (currentStep < totalSteps) {
-    window.open(smartLink, '_blank');
+  // محاولة فتح الإعلان عند انتهاء الخطوة
+  // قد يمنع المتصفح فتح نافذة جديدة دون تفاعل المستخدم
+  if (adWindow && !adWindow.closed) {
+    // النافذة الأولى مفتوحة بالفعل
+  } else {
+    // لا نفتح نافذة إجبارية بعد انتهاء المؤقت
   }
 
   if (currentStep === 1) {
@@ -121,10 +128,6 @@ function finishStep() {
     document.getElementById('doneBox').style.display = 'block';
   }
 }
-
-nextPageBtn.addEventListener('click', function() {
-  window.open(smartLink, '_blank');
-});
 </script>
 
 <script data-cfasync="false" src="https://abscloud.org/1/a244d474ae4110719b3bf37ae260bbe0"></script>
