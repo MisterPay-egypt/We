@@ -27,12 +27,14 @@ body{background:#0f0f0f;color:#fff;text-align:center;padding:15px}
 
 <div class="top-bar">MisterPay Egypt | <b>اربح من مشاهدة الاعلانات</b></div>
 
-<!-- بانر 1 - فوق - Auto Refresh 30 ثانية -->
+<!-- بانر 1 - فوق -->
 <div class="ad-box">
 <small>إعلان</small>
+<!-- BEGIN AADS AD UNIT 2465331 -->
 <div id="frame" style="width:100%;margin:auto;position:relative;z-index:99998;">
-<iframe id="ad1" data-aa='2465331' src='//acceptable.a-ads.com/2465331/?size=Adaptive' style='border:0;padding:0;width:100%;height:90px;overflow:hidden;display:block;margin:auto'></iframe>
+<iframe data-aa='2465331' src='//acceptable.a-ads.com/2465331/?size=Adaptive' style='border:0;padding:0;width:100%;height:90px;overflow:hidden;display:block;margin:auto'></iframe>
 </div>
+<!-- END AADS AD UNIT 2465331 -->
 </div>
 
 <div class="box" id="mainBox">
@@ -43,11 +45,11 @@ body{background:#0f0f0f;color:#fff;text-align:center;padding:15px}
   <div class="note">اضغط وارجع للصفحة تاني، وكمل لحد ما تخلص</div>
 </div>
 
-<!-- بانر 2 - في النص - Auto Refresh 35 ثانية -->
+<!-- بانر 2 - في النص -->
 <div class="ad-box">
 <small>إعلان</small>
 <div id="frame2" style="width:100%;margin:auto;position:relative;z-index:99998;">
-<iframe id="ad2" data-aa='2465331' src='//acceptable.a-ads.com/2465331/?size=Adaptive' style='border:0;padding:0;width:100%;height:90px;overflow:hidden;display:block;margin:auto'></iframe>
+<iframe data-aa='2465331' src='//acceptable.a-ads.com/2465331/?size=Adaptive' style='border:0;padding:0;width:100%;height:90px;overflow:hidden;display:block;margin:auto'></iframe>
 </div>
 </div>
 
@@ -57,11 +59,11 @@ body{background:#0f0f0f;color:#fff;text-align:center;padding:15px}
   <p style="color:#888;font-size:14px;">شكراً ليك، كملت للآخر.</p>
 </div>
 
-<!-- بانر 3 - تحت - Auto Refresh 40 ثانية -->
+<!-- بانر 3 - تحت -->
 <div class="ad-box">
 <small>إعلان - ادعم الموقع</small>
 <div id="frame3" style="width:100%;margin:auto;position:relative;z-index:99998;">
-<iframe id="ad3" data-aa='2465331' src='//acceptable.a-ads.com/2465331/?size=Adaptive' style='border:0;padding:0;width:100%;height:90px;overflow:hidden;display:block;margin:auto'></iframe>
+<iframe data-aa='2465331' src='//acceptable.a-ads.com/2465331/?size=Adaptive' style='border:0;padding:0;width:100%;height:90px;overflow:hidden;display:block;margin:auto'></iframe>
 </div>
 </div>
 
@@ -89,19 +91,6 @@ btn.onclick = function() {
     document.getElementById('doneBox').style.display = 'block';
   }
 };
-
-// ===== Auto Refresh - النسخة القوية =====
-function refreshAd(id) {
-  var old = document.getElementById(id);
-  if (!old) return;
-  var fresh = old.cloneNode(true);
-  fresh.src = '//acceptable.a-ads.com/2465331/?size=Adaptive&rand=' + Date.now() + Math.floor(Math.random()*99999);
-  old.parentNode.replaceChild(fresh, old);
-  fresh.id = id;
-}
-setInterval(function(){ refreshAd('ad1'); }, 30000);
-setInterval(function(){ refreshAd('ad2'); }, 35000);
-setInterval(function(){ refreshAd('ad3'); }, 40000);
 </script>
 
 <!-- Evadav Popunder -->
