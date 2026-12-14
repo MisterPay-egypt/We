@@ -80,6 +80,10 @@
       padding: 10px;
       border-radius: 8px;
       font-weight: bold;
+      border: none;
+      width: 100%;
+      cursor: pointer;
+      font-size: 14px;
     }
     .btn:hover {
       background: #1d4ed8;
@@ -102,26 +106,24 @@
   <div id="offersGrid" class="grid"></div>
 
   <script>
-    // بيانات حسابك من الصورة المرفقة (Client-side pubkey)
     const USER_ID = "2569425";
     const PUB_KEY = "dd3a0af0da0e8a79e42456d27e93859f";
 
     const POINTS_PER_DOLLAR = 1000;
     const VISITOR_SHARE = 0.50;
-    const MAX_PAYOUT = 0.80;
+    const MAX_PAYOUT = 5.00;
 
     const BLOCKED_KEYWORDS = [
       "level", "reach", "stage", "chapter", "deposit", "purchase",
       "buy", "subscribe", "subscription", "pin", "credit card",
-      "survey", "quiz", "vip", "trial", "مستوى", "اشترك", "شحن"
+      "vip", "trial", "مستوى", "اشترك", "شحن"
     ];
 
-    const ALLOWED_KEYWORDS = [
+    const PREFERRED_KEYWORDS = [
       "install", "download", "open", "register", "sign up", "signup",
       "create account", "حمل", "تحميل", "سجل", "تسجيل"
     ];
 
-    // إنشاء وحفظ معرف ثابت للزائر في المتصفح
     let visitorId = localStorage.getItem("cpa_visitor_id");
     if (!visitorId) {
       visitorId = "u_" + Math.random().toString(36).substring(2, 10);
@@ -141,6 +143,8 @@
     setPoints(getPoints());
 
     function isSimpleOffer(offer) {
+      if (!offer.offerlink) return false;
+
       const title = String(offer.title || "").toLowerCase();
       const desc = String(offer.description || offer.offer_desc || "").toLowerCase();
       const text = `${title} ${desc}`;
@@ -148,9 +152,17 @@
 
       if (payout > MAX_PAYOUT) return false;
       if (BLOCKED_KEYWORDS.some(w => text.includes(w))) return false;
-      if (ALLOWED_KEYWORDS.some(w => text.includes(w))) return true;
 
-      return false;
+      return true;
+    }
+
+    function offerScore(offer) {
+      const title = String(offer.title || "").toLowerCase();
+      const desc = String(offer.description || offer.offer_desc || "").toLowerCase();
+      const text = `${title} ${desc}`;
+      const preferredBonus = PREFERRED_KEYWORDS.some(w => text.includes(w)) ? 100 : 0;
+      const cr = parseFloat(offer.cr || offer.epc || 0) || 0;
+      return preferredBonus + cr;
     }
 
     async function loadOffers() {
@@ -166,8 +178,8 @@
 
         const filtered = rawOffers
           .filter(isSimpleOffer)
-          .sort((a, b) => (parseFloat(b.cr || b.epc || 0) || 0) - (parseFloat(a.cr || a.epc || 0) || 0))
-          .slice(0, 5);
+          .sort((a, b) => offerScore(b) - offerScore(a))
+          .slice(0, 6);
 
         if (!filtered.length) {
           statusEl.textContent = "لا توجد عروض بسيطة متاحة حالياً لدولتك أو جهازك.";
@@ -179,11 +191,11 @@
 
         filtered.forEach(offer => {
           const payout = parseFloat(offer.payout || 0) || 0;
-          const visitorPts = Math.round(payout * VISITOR_SHARE * POINTS_PER_DOLLAR);
+          const visitorPts = Math.max(5, Math.round(payout * VISITOR_SHARE * POINTS_PER_DOLLAR));
           const icon = offer.offer_icon || offer.icon || "";
           const title = offer.title || "مهمة";
           const desc = offer.description || offer.offer_desc || "أكمل المهمة البسيطة للحصول على النقاط.";
-          const link = offer.offerlink || "#";
+          const link = offer.offerlink;
 
           const card = document.createElement("div");
           card.className = "card";
@@ -198,8 +210,13 @@
               </div>
               <p class="desc">${desc}</p>
             </div>
-            <a class="btn" href="${link}" target="_blank" rel="noopener noreferrer">ابدأ المهمة</a>
+            <button type="button" class="btn">ابدأ المهمة</button>
           `;
+
+          card.querySelector(".btn").addEventListener("click", () => {
+            window.location.href = link;
+          });
+
           gridEl.appendChild(card);
         });
       } catch (err) {
