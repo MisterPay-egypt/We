@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مهام سريعة ونقاط</title>
+  <title>اختبار وفحص عروض CPAGrip</title>
   <style>
     body {
       font-family: Tahoma, Arial, sans-serif;
@@ -14,12 +14,14 @@
     }
     .top-bar {
       display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
       justify-content: space-between;
       align-items: center;
       background: #1e293b;
       padding: 14px 18px;
       border-radius: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
     .points-box {
       background: #16a34a;
@@ -28,9 +30,19 @@
       border-radius: 8px;
       font-weight: bold;
     }
+    .debug-box {
+      background: #111827;
+      border: 1px solid #374151;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.7;
+    }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 16px;
     }
     .card {
@@ -71,22 +83,48 @@
       color: #4ade80;
       font-weight: bold;
     }
+    .raw-link {
+      background: #0f172a;
+      border: 1px dashed #475569;
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 11px;
+      color: #93c5fd;
+      word-break: break-all;
+      direction: ltr;
+      text-align: left;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
     .btn {
-      display: block;
+      flex: 1;
       text-align: center;
-      text-decoration: none;
       background: #2563eb;
       color: #fff;
       padding: 10px;
       border-radius: 8px;
       font-weight: bold;
       border: none;
-      width: 100%;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 13px;
     }
     .btn:hover {
       background: #1d4ed8;
+    }
+    .btn-copy {
+      background: #334155;
+      color: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .btn-copy:hover {
+      background: #475569;
     }
     .status {
       color: #94a3b8;
@@ -102,6 +140,10 @@
     <div class="points-box">نقاطك: <span id="pointsValue">0</span></div>
   </div>
 
+  <div class="debug-box" id="debugInfo">
+    جاري فحص الاستجابة من CPAGrip...
+  </div>
+
   <div id="status" class="status">جاري تحميل العروض السهلة...</div>
   <div id="offersGrid" class="grid"></div>
 
@@ -111,7 +153,7 @@
 
     const POINTS_PER_DOLLAR = 1000;
     const VISITOR_SHARE = 0.50;
-    const MAX_PAYOUT = 5.00;
+    const MAX_PAYOUT = 10.00;
 
     const BLOCKED_KEYWORDS = [
       "level", "reach", "stage", "chapter", "deposit", "purchase",
@@ -143,7 +185,7 @@
     setPoints(getPoints());
 
     function isSimpleOffer(offer) {
-      if (!offer.offerlink) return false;
+      if (!offer || !offer.offerlink) return false;
 
       const title = String(offer.title || "").toLowerCase();
       const desc = String(offer.description || offer.offer_desc || "").toLowerCase();
@@ -168,6 +210,7 @@
     async function loadOffers() {
       const statusEl = document.getElementById("status");
       const gridEl = document.getElementById("offersGrid");
+      const debugEl = document.getElementById("debugInfo");
 
       const url = `https://www.cpagrip.com/common/offer_feed_json.php?user_id=${encodeURIComponent(USER_ID)}&pubkey=${encodeURIComponent(PUB_KEY)}&tracking_id=${encodeURIComponent(visitorId)}`;
 
@@ -176,13 +219,21 @@
         const data = await res.json();
         const rawOffers = Array.isArray(data.offers) ? data.offers : [];
 
+        console.log("RAW_OFFERS:", rawOffers);
+
         const filtered = rawOffers
           .filter(isSimpleOffer)
           .sort((a, b) => offerScore(b) - offerScore(a))
           .slice(0, 6);
 
+        debugEl.innerHTML = `
+          <div>إجمالي العروض الخام من CPAGrip: <b>${rawOffers.length}</b></div>
+          <div>عدد العروض بعد الفلترة: <b>${filtered.length}</b></div>
+          <div>أول رابط راجع في الاستجابة: <span style="color:#fbbf24;direction:ltr;display:inline-block">${rawOffers[0] && rawOffers[0].offerlink ? rawOffers[0].offerlink : "لا يوجد"}</span></div>
+        `;
+
         if (!filtered.length) {
-          statusEl.textContent = "لا توجد عروض بسيطة متاحة حالياً لدولتك أو جهازك.";
+          statusEl.textContent = "لا توجد عروض مناسبة حالياً لدولتك أو جهازك.";
           return;
         }
 
@@ -195,7 +246,7 @@
           const icon = offer.offer_icon || offer.icon || "";
           const title = offer.title || "مهمة";
           const desc = offer.description || offer.offer_desc || "أكمل المهمة البسيطة للحصول على النقاط.";
-          const link = offer.offerlink;
+          const link = String(offer.offerlink || "").trim();
 
           const card = document.createElement("div");
           card.className = "card";
@@ -210,17 +261,28 @@
               </div>
               <p class="desc">${desc}</p>
             </div>
-            <button type="button" class="btn">ابدأ المهمة</button>
+            <div class="raw-link">${link}</div>
+            <div class="actions">
+              <button type="button" class="btn">ابدأ المهمة</button>
+              <button type="button" class="btn-copy">نسخ</button>
+            </div>
           `;
 
           card.querySelector(".btn").addEventListener("click", () => {
-            window.location.href = link;
+            window.location.assign(link);
+          });
+
+          card.querySelector(".btn-copy").addEventListener("click", (ev) => {
+            navigator.clipboard?.writeText(link);
+            ev.target.textContent = "تم النسخ";
+            setTimeout(() => { ev.target.textContent = "نسخ"; }, 1200);
           });
 
           gridEl.appendChild(card);
         });
       } catch (err) {
-        statusEl.textContent = "تعذر جلب العروض حالياً (قد يكون بسبب حظر طلبات المتصفح أو إعدادات الشبكة).";
+        statusEl.textContent = "تعذر جلب العروض حالياً.";
+        debugEl.textContent = "خطأ أثناء جلب البيانات: " + err.message;
         console.error(err);
       }
     }
