@@ -1,256 +1,214 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مهام المكافآت - MisterPay</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
-body{background:#0f0f0f;color:#fff;text-align:center;padding:15px}
-.top-bar{background:#1a1a1a;padding:12px 15px;border-radius:12px;font-size:14px;display:flex;justify-content:space-between;align-items:center;max-width:480px;margin:0 auto 15px;border:1px solid #2a2a2a}
-.top-bar b{color:#25D366}
-.points-badge{background:#25D36622;color:#25D366;padding:5px 12px;border-radius:8px;font-weight:bold;border:1px solid #25D36655}
-.box{background:#fff;color:#111;max-width:480px;margin:15px auto;padding:25px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,0.6)}
-.box h1{font-size:22px;margin-bottom:10px}
-.box p{color:#555;margin-bottom:15px;line-height:1.6;font-size:15px}
-.btn{display:block;background:#e60000;color:#fff;font-weight:900;padding:17px;border-radius:50px;font-size:18px;cursor:pointer;border:none;width:100%;margin-top:10px;transition:.2s;text-decoration:none}
-.btn:disabled{background:#888;cursor:not-allowed}
-.note{margin-top:15px;font-size:13px;color:#777}
-.progress{height:10px;background:#eee;border-radius:10px;margin:20px 0;overflow:hidden}
-.bar{height:100%;background:#25D366;width:0%;transition:.4s}
-.done{display:none}
-.done h1{font-size:26px;color:#25D366}
-.ad-box{background:#1a1a1a;border:1px dashed #333;border-radius:12px;padding:8px;margin:15px auto;max-width:480px}
-.ad-box small{color:#777;display:block;margin-bottom:5px;font-size:11px}
-
-/* قسم عروض CPAGrip السهلة */
-.cpa-box{background:#161616;color:#fff;max-width:480px;margin:18px auto;padding:20px;border-radius:20px;border:1px solid #2a2a2a;text-align:right}
-.cpa-box h2{font-size:18px;margin-bottom:6px;color:#25D366}
-.cpa-sub{font-size:12px;color:#aaa;margin-bottom:14px}
-.offer-card{background:#222;border:1px solid #333;border-radius:14px;padding:12px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.offer-left{display:flex;align-items:center;gap:10px;min-width:0}
-.offer-icon{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#111;flex-shrink:0}
-.offer-title{font-size:14px;font-weight:bold;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.offer-pts{font-size:12px;color:#25D366;font-weight:bold;margin-top:2px}
-.offer-btn{background:#25D366;color:#0f0f0f;text-decoration:none;font-weight:900;font-size:12px;padding:9px 14px;border-radius:10px;flex-shrink:0}
-.cpa-status{font-size:13px;color:#999;text-align:center;padding:10px 0}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مهام سريعة ونقاط</title>
+  <style>
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      padding: 20px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1e293b;
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    .points-box {
+      background: #16a34a;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .card-head img {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #0f172a;
+    }
+    .title {
+      font-size: 15px;
+      font-weight: bold;
+      margin: 0 0 4px;
+    }
+    .desc {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin: 0;
+      line-height: 1.5;
+    }
+    .reward {
+      font-size: 13px;
+      color: #4ade80;
+      font-weight: bold;
+    }
+    .btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: #2563eb;
+      color: #fff;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+    .btn:hover {
+      background: #1d4ed8;
+    }
+    .status {
+      color: #94a3b8;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
 </head>
 <body>
 
-<div class="top-bar">
-  <span>MisterPay | <b>اربح نقاطك</b></span>
-  <span class="points-badge">رصيدك: <span id="userPoints">0</span> نقطة</span>
-</div>
-
-<!-- بانر علوي يظهر فور فتح الصفحة -->
-<div class="ad-box">
-  <small>إعلان ممول</small>
-  <div style="width:100%;margin:auto;position:relative;z-index:99998;">
-    <iframe data-aa='2465331' src='//acceptable.a-ads.com/2465331/?size=Adaptive' style='border:0;padding:0;width:100%;height:90px;overflow:hidden;display:block;margin:auto'></iframe>
+  <div class="top-bar">
+    <div>معرّف الزائر: <strong id="uidLabel">...</strong></div>
+    <div class="points-box">نقاطك: <span id="pointsValue">0</span></div>
   </div>
-</div>
 
-<!-- صندوق المهام (3 خطوات) -->
-<div class="box" id="mainBox">
-  <h1 id="stepTitle">الخطوة 1 من 3 🎯</h1>
-  <p id="stepDesc">اضغط على الزرار وانتظر <b>7 ثواني</b> حتى يتم التحقق من الزيارة وإضافة <b>10 نقاط</b> لرصيدك.</p>
-  <div class="progress"><div class="bar" id="bar"></div></div>
-  <button class="btn" id="mainBtn">ابدأ الخطوة 1 (+10 نقاط)</button>
-  <div class="note" id="statusNote">لا تغلق الصفحة الإعلانية قبل انتهاء العداد</div>
-</div>
+  <div id="status" class="status">جاري تحميل العروض السهلة...</div>
+  <div id="offersGrid" class="grid"></div>
 
-<!-- صندوق النهاية والانتقال للصفحة التالية -->
-<div class="box done" id="doneBox">
-  <h1>مبروك! جمعت 30 نقطة 🎉</h1>
-  <p>تم التحقق من جميع الخطوات بنجاح. اضغط بالأسفل للانتقال لصفحة تأكيد النقاط واستلام المكافأة.</p>
-  <a href="next-page.html" id="nextPageBtn" class="btn" style="background:#25D366">الانتقال للصفحة التالية واستلام النقاط ←</a>
-</div>
+  <script>
+    // بيانات حسابك من الصورة المرفقة (Client-side pubkey)
+    const USER_ID = "2569425";
+    const PUB_KEY = "dd3a0af0da0e8a79e42456d27e93859f";
 
-<!-- قسم عروض CPAGrip البسيطة (تحميل / تسجيل فقط) -->
-<div class="cpa-box">
-  <h2>مهام إضافية سريعة (CPAGrip)</h2>
-  <p class="cpa-sub">عروض تحميل وتسجيل بسيطة فقط بدون تعقيد أو مستويات.</p>
-  <div id="cpaStatus" class="cpa-status">جاري تحميل العروض السهلة...</div>
-  <div id="cpaList"></div>
-</div>
+    const POINTS_PER_DOLLAR = 1000;
+    const VISITOR_SHARE = 0.50;
+    const MAX_PAYOUT = 0.80;
 
-<script>
-// إعدادات الروابط والمهام الأساسية
-const smartLink = 'https://araplhn.org/4/76854d2b7354794f2f8862990aa06c1b';
-const nextPageUrl = 'https://araplhn.org/4/76854d2b7354794f2f8862990aa06c1b'; // تقدر تغيرها لرابط الصفحة التانية في موقعك
-const waitSeconds = 7;
-const totalSteps = 3;
+    const BLOCKED_KEYWORDS = [
+      "level", "reach", "stage", "chapter", "deposit", "purchase",
+      "buy", "subscribe", "subscription", "pin", "credit card",
+      "survey", "quiz", "vip", "trial", "مستوى", "اشترك", "شحن"
+    ];
 
-// إعدادات CPAGrip (Client-side pubkey للواجهة الثابتة)
-const CPA_USER_ID = '2569425';
-const CPA_PUB_KEY = 'dd3a0af0da0e8a79e42456d27e93859f';
-const POINTS_PER_DOLLAR = 1000;
-const VISITOR_SHARE = 0.50;
-const MAX_PAYOUT = 0.80;
+    const ALLOWED_KEYWORDS = [
+      "install", "download", "open", "register", "sign up", "signup",
+      "create account", "حمل", "تحميل", "سجل", "تسجيل"
+    ];
 
-const BLOCKED_KEYWORDS = [
-  "level", "reach", "stage", "chapter", "deposit", "purchase",
-  "buy", "subscribe", "subscription", "pin", "credit card",
-  "survey", "quiz", "vip", "trial", "مستوى", "اشترك", "شحن"
-];
-
-const ALLOWED_KEYWORDS = [
-  "install", "download", "open", "register", "sign up", "signup",
-  "create account", "حمل", "تحميل", "سجل", "تسجيل"
-];
-
-let visitorId = localStorage.getItem('mp_visitor_id');
-if (!visitorId) {
-  visitorId = 'mp_' + Math.random().toString(36).substring(2, 10);
-  localStorage.setItem('mp_visitor_id', visitorId);
-}
-
-let currentStep = 0;
-let points = parseInt(localStorage.getItem('mp_points') || '0', 10) || 0;
-let isCounting = false;
-let anyClickTriggered = false;
-
-const btn = document.getElementById('mainBtn');
-const bar = document.getElementById('bar');
-const pointsEl = document.getElementById('userPoints');
-const stepTitle = document.getElementById('stepTitle');
-const statusNote = document.getElementById('statusNote');
-const nextPageBtn = document.getElementById('nextPageBtn');
-
-pointsEl.innerText = points;
-nextPageBtn.href = nextPageUrl;
-
-function addPoints(amount) {
-  points += amount;
-  localStorage.setItem('mp_points', String(points));
-  pointsEl.innerText = points;
-}
-
-// فتح اللينك عند أول ضغطة في أي مكان بالصفحة
-document.addEventListener('click', function(e) {
-  if (e.target === btn) return;
-  if (!anyClickTriggered) {
-    anyClickTriggered = true;
-    window.open(smartLink, '_blank');
-  }
-});
-
-btn.onclick = function() {
-  if (isCounting) return;
-
-  window.open(smartLink, '_blank');
-
-  isCounting = true;
-  btn.disabled = true;
-  let remaining = waitSeconds;
-  btn.innerText = `جاري احتساب النقاط... (${remaining} ث)`;
-  statusNote.style.color = '#e60000';
-  statusNote.innerText = 'انتظر انتهاء العداد في الصفحة الإعلانية...';
-
-  const countdown = setInterval(() => {
-    remaining--;
-    btn.innerText = `جاري احتساب النقاط... (${remaining} ث)`;
-
-    if (remaining <= 0) {
-      clearInterval(countdown);
-      finishStep();
+    // إنشاء وحفظ معرف ثابت للزائر في المتصفح
+    let visitorId = localStorage.getItem("cpa_visitor_id");
+    if (!visitorId) {
+      visitorId = "u_" + Math.random().toString(36).substring(2, 10);
+      localStorage.setItem("cpa_visitor_id", visitorId);
     }
-  }, 1000);
-};
+    document.getElementById("uidLabel").textContent = visitorId;
 
-function finishStep() {
-  isCounting = false;
-  btn.disabled = false;
-  currentStep++;
-  addPoints(10);
-
-  bar.style.width = `${(currentStep / totalSteps) * 100}%`;
-  statusNote.style.color = '#25D366';
-  statusNote.innerText = 'تمت إضافة +10 نقاط بنجاح!';
-
-  if (currentStep === 1) {
-    stepTitle.innerText = 'الخطوة 2 من 3 🎯';
-    btn.innerText = 'متابعة للخطوة 2 (+10 نقاط)';
-  } else if (currentStep === 2) {
-    stepTitle.innerText = 'الخطوة 3 من 3 (الأخيرة) 🔥';
-    btn.innerText = 'إنهاء الخطوة 3 (+10 نقاط)';
-  } else if (currentStep >= totalSteps) {
-    document.getElementById('mainBox').style.display = 'none';
-    document.getElementById('doneBox').style.display = 'block';
-  }
-}
-
-function isSimpleOffer(offer) {
-  const title = String(offer.title || '').toLowerCase();
-  const desc = String(offer.description || offer.offer_desc || '').toLowerCase();
-  const text = `${title} ${desc}`;
-  const payout = parseFloat(offer.payout || 0) || 0;
-
-  if (payout > MAX_PAYOUT) return false;
-  if (BLOCKED_KEYWORDS.some(w => text.includes(w))) return false;
-  if (ALLOWED_KEYWORDS.some(w => text.includes(w))) return true;
-
-  return false;
-}
-
-async function loadCpaOffers() {
-  const statusEl = document.getElementById('cpaStatus');
-  const listEl = document.getElementById('cpaList');
-  const feedUrl = `https://www.cpagrip.com/common/offer_feed_json.php?user_id=${encodeURIComponent(CPA_USER_ID)}&pubkey=${encodeURIComponent(CPA_PUB_KEY)}&tracking_id=${encodeURIComponent(visitorId)}`;
-
-  try {
-    const res = await fetch(feedUrl);
-    const data = await res.json();
-    const raw = Array.isArray(data.offers) ? data.offers : [];
-
-    const simpleOffers = raw
-      .filter(isSimpleOffer)
-      .sort((a, b) => (parseFloat(b.cr || b.epc || 0) || 0) - (parseFloat(a.cr || a.epc || 0) || 0))
-      .slice(0, 4);
-
-    if (!simpleOffers.length) {
-      statusEl.innerText = 'لا توجد عروض بسيطة متاحة حالياً لدولتك أو جهازك.';
-      return;
+    function getPoints() {
+      return parseInt(localStorage.getItem("cpa_points") || "0", 10);
     }
 
-    statusEl.style.display = 'none';
-    listEl.innerHTML = '';
+    function setPoints(val) {
+      localStorage.setItem("cpa_points", String(val));
+      document.getElementById("pointsValue").textContent = val;
+    }
 
-    simpleOffers.forEach(offer => {
+    setPoints(getPoints());
+
+    function isSimpleOffer(offer) {
+      const title = String(offer.title || "").toLowerCase();
+      const desc = String(offer.description || offer.offer_desc || "").toLowerCase();
+      const text = `${title} ${desc}`;
       const payout = parseFloat(offer.payout || 0) || 0;
-      const pts = Math.max(5, Math.round(payout * VISITOR_SHARE * POINTS_PER_DOLLAR));
-      const icon = offer.offer_icon || offer.icon || '';
-      const title = offer.title || 'مهمة بسيطة';
-      const link = offer.offerlink || '#';
 
-      const card = document.createElement('div');
-      card.className = 'offer-card';
-      card.innerHTML = `
-        <div class="offer-left">
-          ${icon ? `<img class="offer-icon" src="${icon}" alt="" onerror="this.style.display='none'">` : ''}
-          <div>
-            <div class="offer-title">${title}</div>
-            <div class="offer-pts">+${pts} نقطة</div>
-          </div>
-        </div>
-        <a class="offer-btn" href="${link}" target="_blank" rel="noopener noreferrer">ابدأ</a>
-      `;
-      listEl.appendChild(card);
-    });
-  } catch (e) {
-    statusEl.innerText = 'تعذر تحميل عروض CPAGrip حالياً.';
-  }
-}
+      if (payout > MAX_PAYOUT) return false;
+      if (BLOCKED_KEYWORDS.some(w => text.includes(w))) return false;
+      if (ALLOWED_KEYWORDS.some(w => text.includes(w))) return true;
 
-loadCpaOffers();
-</script>
+      return false;
+    }
 
-<!-- الطبقة الأولى: إعلانات تعمل فور دخول الزائر للصفحة -->
-<!-- Adsterra Social Bar -->
-<script data-cfasync="false" src="https://abscloud.org/1/a244d474ae4110719b3bf37ae260bbe0"></script>
-<!-- Adsterra Popunder (واحد فقط لضمان عدم التعارض) -->
-<script data-cfasync="false" src="https://bauval.org/14/0a9af9259a250cea3da181b4ce363855"></script>
+    async function loadOffers() {
+      const statusEl = document.getElementById("status");
+      const gridEl = document.getElementById("offersGrid");
 
+      const url = `https://www.cpagrip.com/common/offer_feed_json.php?user_id=${encodeURIComponent(USER_ID)}&pubkey=${encodeURIComponent(PUB_KEY)}&tracking_id=${encodeURIComponent(visitorId)}`;
+
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        const rawOffers = Array.isArray(data.offers) ? data.offers : [];
+
+        const filtered = rawOffers
+          .filter(isSimpleOffer)
+          .sort((a, b) => (parseFloat(b.cr || b.epc || 0) || 0) - (parseFloat(a.cr || a.epc || 0) || 0))
+          .slice(0, 5);
+
+        if (!filtered.length) {
+          statusEl.textContent = "لا توجد عروض بسيطة متاحة حالياً لدولتك أو جهازك.";
+          return;
+        }
+
+        statusEl.style.display = "none";
+        gridEl.innerHTML = "";
+
+        filtered.forEach(offer => {
+          const payout = parseFloat(offer.payout || 0) || 0;
+          const visitorPts = Math.round(payout * VISITOR_SHARE * POINTS_PER_DOLLAR);
+          const icon = offer.offer_icon || offer.icon || "";
+          const title = offer.title || "مهمة";
+          const desc = offer.description || offer.offer_desc || "أكمل المهمة البسيطة للحصول على النقاط.";
+          const link = offer.offerlink || "#";
+
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <div>
+              <div class="card-head">
+                ${icon ? `<img src="${icon}" alt="" onerror="this.style.display='none'">` : ""}
+                <div>
+                  <div class="title">${title}</div>
+                  <div class="reward">+ ${visitorPts} نقطة</div>
+                </div>
+              </div>
+              <p class="desc">${desc}</p>
+            </div>
+            <a class="btn" href="${link}" target="_blank" rel="noopener noreferrer">ابدأ المهمة</a>
+          `;
+          gridEl.appendChild(card);
+        });
+      } catch (err) {
+        statusEl.textContent = "تعذر جلب العروض حالياً (قد يكون بسبب حظر طلبات المتصفح أو إعدادات الشبكة).";
+        console.error(err);
+      }
+    }
+
+    loadOffers();
+  </script>
 </body>
 </html>
