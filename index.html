@@ -111,18 +111,6 @@
 
     const POINTS_PER_DOLLAR = 1000;
     const VISITOR_SHARE = 0.50;
-    const MAX_PAYOUT = 5.00;
-
-    // استبعاد الشحن والإيداع والاشتراكات وبطاقات الائتمان فقط
-    const BLOCKED_KEYWORDS = [
-      "deposit", "purchase", "subscribe", "subscription",
-      "credit card", "vip", "شحن", "ايداع", "اشترك"
-    ];
-
-    const PREFERRED_KEYWORDS = [
-      "install", "download", "open", "register", "sign up", "signup",
-      "create account", "حمل", "تحميل", "سجل", "تسجيل"
-    ];
 
     let visitorId = localStorage.getItem("cpa_visitor_id");
     if (!visitorId) {
@@ -142,29 +130,6 @@
 
     setPoints(getPoints());
 
-    function isSimpleOffer(offer) {
-      if (!offer || !offer.offerlink) return false;
-
-      const title = String(offer.title || "").toLowerCase();
-      const desc = String(offer.description || offer.offer_desc || "").toLowerCase();
-      const text = `${title} ${desc}`;
-      const payout = parseFloat(offer.payout || 0) || 0;
-
-      if (payout > MAX_PAYOUT) return false;
-      if (BLOCKED_KEYWORDS.some(w => text.includes(w))) return false;
-
-      return true;
-    }
-
-    function offerScore(offer) {
-      const title = String(offer.title || "").toLowerCase();
-      const desc = String(offer.description || offer.offer_desc || "").toLowerCase();
-      const text = `${title} ${desc}`;
-      const preferredBonus = PREFERRED_KEYWORDS.some(w => text.includes(w)) ? 100 : 0;
-      const cr = parseFloat(offer.cr || offer.epc || 0) || 0;
-      return preferredBonus + cr;
-    }
-
     async function loadOffers() {
       const statusEl = document.getElementById("status");
       const gridEl = document.getElementById("offersGrid");
@@ -176,12 +141,7 @@
         const data = await res.json();
         const rawOffers = Array.isArray(data.offers) ? data.offers : [];
 
-        const filtered = rawOffers
-          .filter(isSimpleOffer)
-          .sort((a, b) => offerScore(b) - offerScore(a))
-          .slice(0, 6);
-
-        if (!filtered.length) {
+        if (!rawOffers.length) {
           statusEl.textContent = "لا توجد عروض متاحة حالياً لدولتك أو جهازك.";
           return;
         }
@@ -189,13 +149,13 @@
         statusEl.style.display = "none";
         gridEl.innerHTML = "";
 
-        filtered.forEach(offer => {
+        rawOffers.forEach(offer => {
           const payout = parseFloat(offer.payout || 0) || 0;
           const visitorPts = Math.max(5, Math.round(payout * VISITOR_SHARE * POINTS_PER_DOLLAR));
           const icon = offer.offer_icon || offer.icon || "";
           const title = offer.title || "مهمة";
           const desc = offer.description || offer.offer_desc || "أكمل المهمة للحصول على النقاط.";
-          const link = String(offer.offerlink || "").trim();
+          const link = String(offer.offerlink || "#").trim();
 
           const card = document.createElement("div");
           card.className = "card";
