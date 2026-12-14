@@ -102,7 +102,7 @@
     <div class="points-box">نقاطك: <span id="pointsValue">0</span></div>
   </div>
 
-  <div id="status" class="status">جاري تحميل العروض السهلة...</div>
+  <div id="status" class="status">جاري تحميل العروض...</div>
   <div id="offersGrid" class="grid"></div>
 
   <script>
@@ -111,14 +111,12 @@
 
     const POINTS_PER_DOLLAR = 1000;
     const VISITOR_SHARE = 0.50;
-    const MAX_PAYOUT = 1.50;
+    const MAX_PAYOUT = 5.00;
 
-    // استبعاد العروض الطويلة أو المستويات أو إدخال أرقام الهواتف/الاشتراكات
+    // استبعاد الشحن والإيداع والاشتراكات وبطاقات الائتمان فقط
     const BLOCKED_KEYWORDS = [
-      "level", "reach", "stage", "chapter", "deposit", "purchase",
-      "buy", "subscribe", "subscription", "pin", "credit card",
-      "vip", "trial", "minute", "minutes", "مستوى", "اشترك",
-      "شحن", "دقيقة", "دقائق", "رقم هاتفك", "هاتفك"
+      "deposit", "purchase", "subscribe", "subscription",
+      "credit card", "vip", "شحن", "ايداع", "اشترك"
     ];
 
     const PREFERRED_KEYWORDS = [
@@ -184,7 +182,7 @@
           .slice(0, 6);
 
         if (!filtered.length) {
-          statusEl.textContent = "لا توجد عروض بسيطة متاحة حالياً لدولتك أو جهازك.";
+          statusEl.textContent = "لا توجد عروض متاحة حالياً لدولتك أو جهازك.";
           return;
         }
 
@@ -196,7 +194,7 @@
           const visitorPts = Math.max(5, Math.round(payout * VISITOR_SHARE * POINTS_PER_DOLLAR));
           const icon = offer.offer_icon || offer.icon || "";
           const title = offer.title || "مهمة";
-          const desc = offer.description || offer.offer_desc || "أكمل المهمة البسيطة للحصول على النقاط.";
+          const desc = offer.description || offer.offer_desc || "أكمل المهمة للحصول على النقاط.";
           const link = String(offer.offerlink || "").trim();
 
           const card = document.createElement("div");
