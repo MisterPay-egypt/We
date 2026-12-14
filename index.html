@@ -22,6 +22,18 @@ body{background:#0f0f0f;color:#fff;text-align:center;padding:15px}
 .done h1{font-size:26px;color:#25D366}
 .ad-box{background:#1a1a1a;border:1px dashed #333;border-radius:12px;padding:8px;margin:15px auto;max-width:480px}
 .ad-box small{color:#777;display:block;margin-bottom:5px;font-size:11px}
+
+/* قسم عروض CPAGrip السهلة */
+.cpa-box{background:#161616;color:#fff;max-width:480px;margin:18px auto;padding:20px;border-radius:20px;border:1px solid #2a2a2a;text-align:right}
+.cpa-box h2{font-size:18px;margin-bottom:6px;color:#25D366}
+.cpa-sub{font-size:12px;color:#aaa;margin-bottom:14px}
+.offer-card{background:#222;border:1px solid #333;border-radius:14px;padding:12px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.offer-left{display:flex;align-items:center;gap:10px;min-width:0}
+.offer-icon{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#111;flex-shrink:0}
+.offer-title{font-size:14px;font-weight:bold;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.offer-pts{font-size:12px;color:#25D366;font-weight:bold;margin-top:2px}
+.offer-btn{background:#25D366;color:#0f0f0f;text-decoration:none;font-weight:900;font-size:12px;padding:9px 14px;border-radius:10px;flex-shrink:0}
+.cpa-status{font-size:13px;color:#999;text-align:center;padding:10px 0}
 </style>
 </head>
 <body>
@@ -55,15 +67,47 @@ body{background:#0f0f0f;color:#fff;text-align:center;padding:15px}
   <a href="next-page.html" id="nextPageBtn" class="btn" style="background:#25D366">الانتقال للصفحة التالية واستلام النقاط ←</a>
 </div>
 
+<!-- قسم عروض CPAGrip البسيطة (تحميل / تسجيل فقط) -->
+<div class="cpa-box">
+  <h2>مهام إضافية سريعة (CPAGrip)</h2>
+  <p class="cpa-sub">عروض تحميل وتسجيل بسيطة فقط بدون تعقيد أو مستويات.</p>
+  <div id="cpaStatus" class="cpa-status">جاري تحميل العروض السهلة...</div>
+  <div id="cpaList"></div>
+</div>
+
 <script>
-// إعدادات الروابط والمهام
+// إعدادات الروابط والمهام الأساسية
 const smartLink = 'https://araplhn.org/4/76854d2b7354794f2f8862990aa06c1b';
 const nextPageUrl = 'https://araplhn.org/4/76854d2b7354794f2f8862990aa06c1b'; // تقدر تغيرها لرابط الصفحة التانية في موقعك
 const waitSeconds = 7;
 const totalSteps = 3;
 
+// إعدادات CPAGrip (Client-side pubkey للواجهة الثابتة)
+const CPA_USER_ID = '2569425';
+const CPA_PUB_KEY = 'dd3a0af0da0e8a79e42456d27e93859f';
+const POINTS_PER_DOLLAR = 1000;
+const VISITOR_SHARE = 0.50;
+const MAX_PAYOUT = 0.80;
+
+const BLOCKED_KEYWORDS = [
+  "level", "reach", "stage", "chapter", "deposit", "purchase",
+  "buy", "subscribe", "subscription", "pin", "credit card",
+  "survey", "quiz", "vip", "trial", "مستوى", "اشترك", "شحن"
+];
+
+const ALLOWED_KEYWORDS = [
+  "install", "download", "open", "register", "sign up", "signup",
+  "create account", "حمل", "تحميل", "سجل", "تسجيل"
+];
+
+let visitorId = localStorage.getItem('mp_visitor_id');
+if (!visitorId) {
+  visitorId = 'mp_' + Math.random().toString(36).substring(2, 10);
+  localStorage.setItem('mp_visitor_id', visitorId);
+}
+
 let currentStep = 0;
-let points = 0;
+let points = parseInt(localStorage.getItem('mp_points') || '0', 10) || 0;
 let isCounting = false;
 let anyClickTriggered = false;
 
@@ -74,7 +118,14 @@ const stepTitle = document.getElementById('stepTitle');
 const statusNote = document.getElementById('statusNote');
 const nextPageBtn = document.getElementById('nextPageBtn');
 
+pointsEl.innerText = points;
 nextPageBtn.href = nextPageUrl;
+
+function addPoints(amount) {
+  points += amount;
+  localStorage.setItem('mp_points', String(points));
+  pointsEl.innerText = points;
+}
 
 // فتح اللينك عند أول ضغطة في أي مكان بالصفحة
 document.addEventListener('click', function(e) {
@@ -88,10 +139,8 @@ document.addEventListener('click', function(e) {
 btn.onclick = function() {
   if (isCounting) return;
 
-  // فتح الـ SmartLink في تبويب جديد
   window.open(smartLink, '_blank');
 
-  // بدء المؤقت لضمان احتساب الظهور
   isCounting = true;
   btn.disabled = true;
   let remaining = waitSeconds;
@@ -114,9 +163,8 @@ function finishStep() {
   isCounting = false;
   btn.disabled = false;
   currentStep++;
-  points += 10;
+  addPoints(10);
 
-  pointsEl.innerText = points;
   bar.style.width = `${(currentStep / totalSteps) * 100}%`;
   statusNote.style.color = '#25D366';
   statusNote.innerText = 'تمت إضافة +10 نقاط بنجاح!';
@@ -132,6 +180,70 @@ function finishStep() {
     document.getElementById('doneBox').style.display = 'block';
   }
 }
+
+function isSimpleOffer(offer) {
+  const title = String(offer.title || '').toLowerCase();
+  const desc = String(offer.description || offer.offer_desc || '').toLowerCase();
+  const text = `${title} ${desc}`;
+  const payout = parseFloat(offer.payout || 0) || 0;
+
+  if (payout > MAX_PAYOUT) return false;
+  if (BLOCKED_KEYWORDS.some(w => text.includes(w))) return false;
+  if (ALLOWED_KEYWORDS.some(w => text.includes(w))) return true;
+
+  return false;
+}
+
+async function loadCpaOffers() {
+  const statusEl = document.getElementById('cpaStatus');
+  const listEl = document.getElementById('cpaList');
+  const feedUrl = `https://www.cpagrip.com/common/offer_feed_json.php?user_id=${encodeURIComponent(CPA_USER_ID)}&pubkey=${encodeURIComponent(CPA_PUB_KEY)}&tracking_id=${encodeURIComponent(visitorId)}`;
+
+  try {
+    const res = await fetch(feedUrl);
+    const data = await res.json();
+    const raw = Array.isArray(data.offers) ? data.offers : [];
+
+    const simpleOffers = raw
+      .filter(isSimpleOffer)
+      .sort((a, b) => (parseFloat(b.cr || b.epc || 0) || 0) - (parseFloat(a.cr || a.epc || 0) || 0))
+      .slice(0, 4);
+
+    if (!simpleOffers.length) {
+      statusEl.innerText = 'لا توجد عروض بسيطة متاحة حالياً لدولتك أو جهازك.';
+      return;
+    }
+
+    statusEl.style.display = 'none';
+    listEl.innerHTML = '';
+
+    simpleOffers.forEach(offer => {
+      const payout = parseFloat(offer.payout || 0) || 0;
+      const pts = Math.max(5, Math.round(payout * VISITOR_SHARE * POINTS_PER_DOLLAR));
+      const icon = offer.offer_icon || offer.icon || '';
+      const title = offer.title || 'مهمة بسيطة';
+      const link = offer.offerlink || '#';
+
+      const card = document.createElement('div');
+      card.className = 'offer-card';
+      card.innerHTML = `
+        <div class="offer-left">
+          ${icon ? `<img class="offer-icon" src="${icon}" alt="" onerror="this.style.display='none'">` : ''}
+          <div>
+            <div class="offer-title">${title}</div>
+            <div class="offer-pts">+${pts} نقطة</div>
+          </div>
+        </div>
+        <a class="offer-btn" href="${link}" target="_blank" rel="noopener noreferrer">ابدأ</a>
+      `;
+      listEl.appendChild(card);
+    });
+  } catch (e) {
+    statusEl.innerText = 'تعذر تحميل عروض CPAGrip حالياً.';
+  }
+}
+
+loadCpaOffers();
 </script>
 
 <!-- الطبقة الأولى: إعلانات تعمل فور دخول الزائر للصفحة -->
