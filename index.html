@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="clckd" content="9019ca44cc1bae28ba7868479d5fa156" />
 <title>مهام المكافآت - MisterPay</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
@@ -23,9 +22,18 @@ body{background:#0f0f0f;color:#fff;text-align:center;padding:15px}
 .done h1{font-size:26px;color:#25D366}
 .ad-box{background:#1a1a1a;border:1px dashed #333;border-radius:12px;padding:8px;margin:15px auto;max-width:480px}
 .ad-box small{color:#777;display:block;margin-bottom:5px;font-size:11px}
+.disclaimer{background:#ffcc00;color:#000;padding:12px;text-align:center;font-weight:bold;font-size:14px;border-radius:8px;margin:0 auto 15px;max-width:480px;line-height:1.6}
 </style>
 </head>
 <body>
+
+<!-- تنبيه هام -->
+<div class="disclaimer">
+  ⚠️ تنبيه هام: هذا الموقع للترفيه والدعاية فقط<br>
+  النقاط هنا ليست أموال حقيقية ولا يمكن تحويلها لفلوس<br>
+  نرجو من الجميع عدم لعب القمار - القمار نصب وخسارة<br>
+  هذه الإعلانات دعائية فقط
+</div>
 
 <div class="top-bar">
   <span>MisterPay | <b>اربح نقاطك</b></span>
@@ -53,13 +61,13 @@ body{background:#0f0f0f;color:#fff;text-align:center;padding:15px}
 <div class="box done" id="doneBox">
   <h1>مبروك! جمعت 30 نقطة 🎉</h1>
   <p>تم التحقق من جميع الخطوات بنجاح. اضغط بالأسفل للانتقال لصفحة تأكيد النقاط واستلام المكافأة.</p>
-  <a href="next-page.html" id="nextPageBtn" class="btn" style="background:#25D366">الانتقال للصفحة التالية واستلام النقاط ←</a>
+  <a href="main-page.html" id="nextPageBtn" class="btn" style="background:#25D366">الانتقال للصفحة التالية واستلام النقاط ←</a>
 </div>
 
 <script>
-// إعدادات الروابط والمهام
-const smartLink = 'https://araplhn.org/4/76854d2b7354794f2f8862990aa06c1b';
-const nextPageUrl = 'https://araplhn.org/4/76854d2b7354794f2f8862990aa06c1b'; // تقدر تغيرها لرابط الصفحة التانية في موقعك
+// إعدادات الروابط والمهام - محدثة Anti-Adblock
+const smartLink = 'https://asiafilm.org/4/9be72b1cb91f8e6f54c915dfccebfef8';
+const nextPageUrl = 'main-page.html';
 const waitSeconds = 7;
 const totalSteps = 3;
 
@@ -77,7 +85,6 @@ const nextPageBtn = document.getElementById('nextPageBtn');
 
 nextPageBtn.href = nextPageUrl;
 
-// فتح اللينك عند أول ضغطة في أي مكان بالصفحة
 document.addEventListener('click', function(e) {
   if (e.target === btn) return;
   if (!anyClickTriggered) {
@@ -88,22 +95,16 @@ document.addEventListener('click', function(e) {
 
 btn.onclick = function() {
   if (isCounting) return;
-
-  // فتح الـ SmartLink في تبويب جديد
   window.open(smartLink, '_blank');
-
-  // بدء المؤقت لضمان احتساب الظهور
   isCounting = true;
   btn.disabled = true;
   let remaining = waitSeconds;
   btn.innerText = `جاري احتساب النقاط... (${remaining} ث)`;
   statusNote.style.color = '#e60000';
   statusNote.innerText = 'انتظر انتهاء العداد في الصفحة الإعلانية...';
-
   const countdown = setInterval(() => {
     remaining--;
     btn.innerText = `جاري احتساب النقاط... (${remaining} ث)`;
-
     if (remaining <= 0) {
       clearInterval(countdown);
       finishStep();
@@ -116,12 +117,10 @@ function finishStep() {
   btn.disabled = false;
   currentStep++;
   points += 10;
-
   pointsEl.innerText = points;
   bar.style.width = `${(currentStep / totalSteps) * 100}%`;
   statusNote.style.color = '#25D366';
   statusNote.innerText = 'تمت إضافة +10 نقاط بنجاح!';
-
   if (currentStep === 1) {
     stepTitle.innerText = 'الخطوة 2 من 3 🎯';
     btn.innerText = 'متابعة للخطوة 2 (+10 نقاط)';
@@ -135,10 +134,9 @@ function finishStep() {
 }
 </script>
 
-<!-- الطبقة الأولى: إعلانات تعمل فور دخول الزائر للصفحة -->
-<!-- Adsterra Social Bar -->
+<!-- Adsterra Popunder_1 - Anti-Adblock -->
 <script data-cfasync="false" src="https://abscloud.org/1/a244d474ae4110719b3bf37ae260bbe0"></script>
-<!-- Adsterra Popunder (واحد فقط لضمان عدم التعارض) -->
+<!-- Adsterra SocialBar_1 -->
 <script data-cfasync="false" src="https://bauval.org/14/0a9af9259a250cea3da181b4ce363855"></script>
 
 </body>
