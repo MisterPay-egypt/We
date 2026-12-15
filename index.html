@@ -26,29 +26,22 @@ body{background:#0f0f0f;color:#fff;text-align:center;padding:15px}
 </style>
 </head>
 <body>
-
-<!-- تنبيه هام -->
 <div class="disclaimer">
   ⚠️ تنبيه هام: هذا الموقع للترفيه والدعاية فقط<br>
   النقاط هنا ليست أموال حقيقية ولا يمكن تحويلها لفلوس<br>
   نرجو من الجميع عدم لعب القمار - القمار نصب وخسارة<br>
   هذه الإعلانات دعائية فقط
 </div>
-
 <div class="top-bar">
   <span>MisterPay | <b>اربح نقاطك</b></span>
   <span class="points-badge">رصيدك: <span id="userPoints">0</span> نقطة</span>
 </div>
-
-<!-- بانر علوي يظهر فور فتح الصفحة -->
 <div class="ad-box">
   <small>إعلان ممول</small>
   <div style="width:100%;margin:auto;position:relative;z-index:99998;">
     <iframe data-aa='2465331' src='//acceptable.a-ads.com/2465331/?size=Adaptive' style='border:0;padding:0;width:100%;height:90px;overflow:hidden;display:block;margin:auto'></iframe>
   </div>
 </div>
-
-<!-- صندوق المهام (3 خطوات) -->
 <div class="box" id="mainBox">
   <h1 id="stepTitle">الخطوة 1 من 3 🎯</h1>
   <p id="stepDesc">اضغط على الزرار وانتظر <b>7 ثواني</b> حتى يتم التحقق من الزيارة وإضافة <b>10 نقاط</b> لرصيدك.</p>
@@ -56,35 +49,27 @@ body{background:#0f0f0f;color:#fff;text-align:center;padding:15px}
   <button class="btn" id="mainBtn">ابدأ الخطوة 1 (+10 نقاط)</button>
   <div class="note" id="statusNote">لا تغلق الصفحة الإعلانية قبل انتهاء العداد</div>
 </div>
-
-<!-- صندوق النهاية والانتقال للصفحة التالية -->
 <div class="box done" id="doneBox">
   <h1>مبروك! جمعت 30 نقطة 🎉</h1>
   <p>تم التحقق من جميع الخطوات بنجاح. اضغط بالأسفل للانتقال لصفحة تأكيد النقاط واستلام المكافأة.</p>
-  <a href="main-page.html" id="nextPageBtn" class="btn" style="background:#25D366">الانتقال للصفحة التالية واستلام النقاط ←</a>
+  <a href="dom.html" id="nextPageBtn" class="btn" style="background:#25D366">الانتقال للصفحة التالية واستلام النقاط ←</a>
 </div>
-
 <script>
-// إعدادات الروابط والمهام - محدثة Anti-Adblock
 const smartLink = 'https://asiafilm.org/4/9be72b1cb91f8e6f54c915dfccebfef8';
-const nextPageUrl = 'main-page.html';
+const nextPageUrl = 'dom.html';
 const waitSeconds = 7;
 const totalSteps = 3;
-
 let currentStep = 0;
 let points = 0;
 let isCounting = false;
 let anyClickTriggered = false;
-
 const btn = document.getElementById('mainBtn');
 const bar = document.getElementById('bar');
 const pointsEl = document.getElementById('userPoints');
 const stepTitle = document.getElementById('stepTitle');
 const statusNote = document.getElementById('statusNote');
 const nextPageBtn = document.getElementById('nextPageBtn');
-
 nextPageBtn.href = nextPageUrl;
-
 document.addEventListener('click', function(e) {
   if (e.target === btn) return;
   if (!anyClickTriggered) {
@@ -92,7 +77,6 @@ document.addEventListener('click', function(e) {
     window.open(smartLink, '_blank');
   }
 });
-
 btn.onclick = function() {
   if (isCounting) return;
   window.open(smartLink, '_blank');
@@ -111,7 +95,6 @@ btn.onclick = function() {
     }
   }, 1000);
 };
-
 function finishStep() {
   isCounting = false;
   btn.disabled = false;
@@ -133,11 +116,7 @@ function finishStep() {
   }
 }
 </script>
-
-<!-- Adsterra Popunder_1 - Anti-Adblock -->
 <script data-cfasync="false" src="https://abscloud.org/1/a244d474ae4110719b3bf37ae260bbe0"></script>
-<!-- Adsterra SocialBar_1 -->
 <script data-cfasync="false" src="https://bauval.org/14/0a9af9259a250cea3da181b4ce363855"></script>
-
 </body>
-  </html>
+</html>
