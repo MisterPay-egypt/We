@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مهام المكافآت - MisterPay - الصفحة الثانية</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:#0f0f0f;color:#fff;text-align:center;padding:15px}
+.top-bar{background:#1a1a1a;padding:12px 15px;border-radius:12px;font-size:14px;display:flex;justify-content:space-between;align-items:center;max-width:480px;margin:0 auto 15px;border:1px solid #2a2a2a}
+.top-bar b{color:#25D366}
+.points-badge{background:#25D36622;color:#25D366;padding:5px 12px;border-radius:8px;font-weight:bold;border:1px solid #25D36655}
+.box{background:#fff;color:#111;max-width:480px;margin:15px auto;padding:25px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+.box h1{font-size:22px;margin-bottom:10px}
+.box p{color:#555;margin-bottom:15px;line-height:1.6;font-size:15px}
+.btn{display:block;background:#e60000;color:#fff;font-weight:900;padding:17px;border-radius:50px;font-size:18px;cursor:pointer;border:none;width:100%;margin-top:10px;transition:.2s;text-decoration:none}
+.btn:disabled{background:#888;cursor:not-allowed}
+.note{margin-top:15px;font-size:13px;color:#777}
+.progress{height:10px;background:#eee;border-radius:10px;margin:20px 0;overflow:hidden}
+.bar{height:100%;background:#25D366;width:0%;transition:.4s}
+.done{display:none}
+.done h1{font-size:26px;color:#25D366}
+.ad-box{background:#1a1a1a;border:1px dashed #333;border-radius:12px;padding:8px;margin:15px auto;max-width:480px}
+.ad-box small{color:#777;display:block;margin-bottom:5px;font-size:11px}
+.disclaimer{background:#ffcc00;color:#000;padding:12px;text-align:center;font-weight:bold;font-size:14px;border-radius:8px;margin:0 auto 15px;max-width:480px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<!-- تنبيه هام -->
+<div class="disclaimer">
+  ⚠️ تنبيه هام: هذا الموقع للترفيه والدعاية فقط<br>
+  النقاط هنا ليست أموال حقيقية ولا يمكن تحويلها لفلوس<br>
+  نرجو من الجميع عدم لعب القمار - القمار نصب وخسارة<br>
+  هذه الإعلانات دعائية فقط
+</div>
+
+<div class="top-bar">
+  <span>MisterPay | <b>اربح نقاطك</b></span>
+  <span class="points-badge">رصيدك: <span id="userPoints">0</span> نقطة</span>
+</div>
+
+<!-- بانر علوي -->
+<div class="ad-box">
+  <small>إعلان ممول</small>
+  <div style="width:100%;margin:auto;position:relative;z-index:99998;">
+    <iframe data-aa='2465331' src='//acceptable.a-ads.com/2465331/?size=Adaptive' style='border:0;padding:0;width:100%;height:90px;overflow:hidden;display:block;margin:auto'></iframe>
+  </div>
+</div>
+
+<!-- صندوق المهام - نفس النسخة -->
+<div class="box" id="mainBox">
+  <h1 id="stepTitle">الخطوة 1 من 3 🎯</h1>
+  <p id="stepDesc">اضغط على الزرار وانتظر <b>7 ثواني</b> حتى يتم التحقق من الزيارة وإضافة <b>10 نقاط</b> لرصيدك.</p>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <button class="btn" id="mainBtn">ابدأ الخطوة 1 (+10 نقاط)</button>
+  <div class="note" id="statusNote">لا تغلق الصفحة الإعلانية قبل انتهاء العداد</div>
+</div>
+
+<!-- صندوق النهاية -->
+<div class="box done" id="doneBox">
+  <h1>مبروك! جمعت 30 نقطة تانية 🎉</h1>
+  <p>تم التحقق من جميع الخطوات بنجاح. كده خلصت الصفحتين، شكراً ليك.</p>
+  <a href="index.html" class="btn" style="background:#25D366">الرجوع للصفحة الرئيسية ←</a>
+</div>
+
+<script>
+// إعدادات الصفحة الثانية - نفس النسخة بس Smartlink_2
+const smartLink = 'https://asiafilm.org/4/abf3d7674c95c7ef7ba6d2dbfb1c4e9c';
+const nextPageUrl = 'index.html';
+const waitSeconds = 7;
+const totalSteps = 3;
+
+let currentStep = 0;
+let points = 0;
+let isCounting = false;
+let anyClickTriggered = false;
+
+const btn = document.getElementById('mainBtn');
+const bar = document.getElementById('bar');
+const pointsEl = document.getElementById('userPoints');
+const stepTitle = document.getElementById('stepTitle');
+const statusNote = document.getElementById('statusNote');
+
+document.addEventListener('click', function(e) {
+  if (e.target === btn) return;
+  if (!anyClickTriggered) {
+    anyClickTriggered = true;
+    window.open(smartLink, '_blank');
+  }
+});
+
+btn.onclick = function() {
+  if (isCounting) return;
+  window.open(smartLink, '_blank');
+  isCounting = true;
+  btn.disabled = true;
+  let remaining = waitSeconds;
+  btn.innerText = `جاري احتساب النقاط... (${remaining} ث)`;
+  statusNote.style.color = '#e60000';
+  statusNote.innerText = 'انتظر انتهاء العداد في الصفحة الإعلانية...';
+  const countdown = setInterval(() => {
+    remaining--;
+    btn.innerText = `جاري احتساب النقاط... (${remaining} ث)`;
+    if (remaining <= 0) {
+      clearInterval(countdown);
+      finishStep();
+    }
+  }, 1000);
+};
+
+function finishStep() {
+  isCounting = false;
+  btn.disabled = false;
+  currentStep++;
+  points += 10;
+  pointsEl.innerText = points;
+  bar.style.width = `${(currentStep / totalSteps) * 100}%`;
+  statusNote.style.color = '#25D366';
+  statusNote.innerText = 'تمت إضافة +10 نقاط بنجاح!';
+  if (currentStep === 1) {
+    stepTitle.innerText = 'الخطوة 2 من 3 🎯';
+    btn.innerText = 'متابعة للخطوة 2 (+10 نقاط)';
+  } else if (currentStep === 2) {
+    stepTitle.innerText = 'الخطوة 3 من 3 (الأخيرة) 🔥';
+    btn.innerText = 'إنهاء الخطوة 3 (+10 نقاط)';
+  } else if (currentStep >= totalSteps) {
+    document.getElementById('mainBox').style.display = 'none';
+    document.getElementById('doneBox').style.display = 'block';
+  }
+}
+</script>
+
+<!-- نفس الباندر - Popunder_1 - بيشتغل هنا وهنا -->
+<script data-cfasync="false" src="https://abscloud.org/1/a244d474ae4110719b3bf37ae260bbe0"></script>
+<!-- نفس SocialBar_1 -->
+<script data-cfasync="false" src="https://bauval.org/14/0a9af9259a250cea3da181b4ce363855"></script>
+
+</body>
+                                                                                                                                                                                </html>
