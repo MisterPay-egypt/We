@@ -7,14 +7,12 @@
 <style>
 * {margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, sans-serif;}
 body {background:#0F3D2E; color:#fff; overflow-x:hidden;}
-/* الهيدر */
 header {display:flex; justify-content:space-between; align-items:center; padding:20px 5%;}
 .logo {display:flex; align-items:center; gap:10px; font-size:22px; font-weight:800;}
 .logo span {background:#E8D9B0; color:#0F3D2E; width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px;}
-nav {display:flex; gap:25px; font-size:15px; color:#D9E8DD;}
+nav {display:flex; gap:25px; font-size:15px;}
 nav a {color:#D9E8DD; text-decoration:none;}
 .btn-top {background:#E8D9B0; color:#0F3D2E; padding:10px 22px; border-radius:30px; font-weight:700; border:none; cursor:pointer;}
-/* الهيرو */
 .hero {text-align:center; padding:30px 5% 0;}
 .hero .badge {background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); padding:7px 16px; border-radius:30px; font-size:13px; color:#E8D9B0;}
 .hero h1 {font-size:44px; line-height:1.2; margin:18px 0 12px; font-weight:900;}
@@ -23,9 +21,7 @@ nav a {color:#D9E8DD; text-decoration:none;}
 .buttons {display:flex; gap:12px; justify-content:center;}
 .btn1 {background:#E8D9B0; color:#0F3D2E; padding:13px 28px; border-radius:30px; font-weight:800; border:none; cursor:pointer;}
 .btn2 {background:transparent; color:#fff; padding:13px 28px; border-radius:30px; border:1px solid #fff; font-weight:700; cursor:pointer;}
-/* منطقة الموبايلات */
-.showcase {position:relative; display:flex; justify-content:center; align-items:flex-end; margin-top:40px; padding-bottom:60px;}
-/* اللابتوب الكبير */
+.showcase {position:relative; display:flex; justify-content:center; align-items:flex-end; margin-top:40px; padding-bottom:40px;}
 .laptop {width:68%; max-width:760px; background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 30px 60px rgba(0,0,0,.4); position:relative; z-index:2;}
 .laptop-top {background:#F6F0DD; padding:14px; display:flex; gap:8px; align-items:center;}
 .dot {width:10px; height:10px; border-radius:50%; background:#FF5F57;}
@@ -42,26 +38,45 @@ nav a {color:#D9E8DD; text-decoration:none;}
 .mini-btn button {padding:8px 16px; border-radius:20px; border:none; font-weight:700; cursor:pointer;}
 .mini-btn .a {background:#0F3D2E; color:#fff;}
 .mini-btn .b {background:#E8D9B0; color:#0F3D2E;}
-/* الموبايل */
 .phone {width:180px; background:#fff; border-radius:26px; padding:10px; color:#222; position:absolute; left:8%; bottom:0; z-index:3; box-shadow:0 20px 40px rgba(0,0,0,.4); transform:rotate(-3deg);}
 .phone img {width:100%; border-radius:18px; height:130px; object-fit:cover;}
 .phone h4 {font-size:14px; margin:8px 0 4px;}
 .phone p {font-size:11px; color:#777; line-height:1.5;}
 .phone .row {display:flex; gap:6px; margin-top:8px;}
 .phone .row div {flex:1; background:#F6F0DD; padding:8px; border-radius:12px; text-align:center; font-size:11px; font-weight:700;}
-/* كارت صغير */
-.card {position:absolute; right:6%; bottom:20px; background:#fff; color:#222; width:210px; border-radius:16px; padding:14px; z-index:3; box-shadow:0 20px 40px rgba(0,0,0,.35);}
-.card .head {display:flex; justify-content:space-between; font-size:12px; font-weight:800;}
-.card .bars div {height:8px; background:#eee; border-radius:10px; margin-top:8px; overflow:hidden;}
-.card .bars div i {display:block; height:100%; background:#0F7A4A; width:70%;}
-.card .bars div:nth-child(2) i{width:45%; background:#E8D9B0;}
-.card .bars div:nth-child(3) i{width:85%;}
+.card-small {position:absolute; right:6%; bottom:20px; background:#fff; color:#222; width:210px; border-radius:16px; padding:14px; z-index:3; box-shadow:0 20px 40px rgba(0,0,0,.35);}
+.card-small .head {display:flex; justify-content:space-between; font-size:12px; font-weight:800;}
+.card-small .bars div {height:8px; background:#eee; border-radius:10px; margin-top:8px; overflow:hidden;}
+.card-small .bars div i {display:block; height:100%; background:#0F7A4A; width:70%;}
+.card-small .bars div:nth-child(2) i{width:45%; background:#E8D9B0;}
+.card-small .bars div:nth-child(3) i{width:85%;}
+
+/* ===== الكروت الجديدة - زي Apple ===== */
+.cards-section {padding:20px 5% 60px; background:#0F3D2E;}
+.cards-title {font-size:24px; font-weight:900; margin-bottom:18px; text-align:right;}
+.cards-title span {color:#E8D9B0;}
+.cards-title small {color:#CDE0D3; font-size:18px; font-weight:600;}
+.cards-scroll {display:flex; gap:16px; overflow-x:auto; padding-bottom:10px; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;}
+.cards-scroll::-webkit-scrollbar{display:none;}
+.apple-card {min-width:280px; max-width:300px; background:#fff; color:#111; border-radius:22px; padding:20px; scroll-snap-align:start; flex-shrink:0; display:flex; flex-direction:column;}
+.apple-card .new {color:#B6441C; font-size:11px; font-weight:800; letter-spacing:1px;}
+.apple-card h3 {font-size:19px; line-height:1.4; margin:4px 0 12px; font-weight:800;}
+.apple-card img {width:100%; height:200px; object-fit:cover; border-radius:16px; margin-bottom:12px;}
+.apple-card .dots {display:flex; gap:5px; justify-content:center; margin-bottom:12px;}
+.apple-card .dots i {width:9px; height:9px; border-radius:50%; background:#ccc; display:block;}
+.apple-card .dots i:first-child{background:#0F3D2E;}
+.apple-card p {font-size:12px; color:#555; line-height:1.6;}
+.apple-card .price-row {display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:12px;}
+.apple-card .price {font-size:13px; font-weight:700;}
+.apple-card .buy {background:#0071E3; color:#fff; border:none; padding:7px 16px; border-radius:20px; font-weight:700; cursor:pointer;}
+
 @media(max-width:768px){
   .hero h1{font-size:30px;}
   .laptop{width:92%;}
   .phone{display:none;}
-  .card{display:none;}
+  .card-small{display:none;}
   nav{display:none;}
+  .apple-card{min-width:250px;}
 }
 </style>
 </head>
@@ -84,7 +99,6 @@ nav a {color:#D9E8DD; text-decoration:none;}
 </section>
 
 <section class="showcase">
-  <!-- اللابتوب -->
   <div class="laptop">
     <div class="laptop-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="search">🔍 www.waai-platform.com</div></div>
     <div class="laptop-body">
@@ -93,25 +107,85 @@ nav a {color:#D9E8DD; text-decoration:none;}
         <p>اختر أخصائيك، احجز جلستك، وابدأ رحلة التعافي اليوم، مع متابعة مستمرة ودعم إنساني حقيقي.</p>
         <div class="mini-btn"><button class="a">ابدأ الآن</button><button class="b">شاهد الأخصائيين</button></div>
       </div>
-      <div class="img-box"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600" alt="صورة"></div>
+      <div class="img-box"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600" alt=""></div>
     </div>
   </div>
-
-  <!-- الموبايل -->
   <div class="phone">
     <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400" alt="">
     <h4>جلسة مع د. سارة</h4>
     <p>أخصائية علاج نفسي - 12 سنة خبرة</p>
     <div class="row"><div>⭐ 4.9<br>تقييم</div><div>📅 اليوم<br>متاحة</div></div>
   </div>
-
-  <!-- كارت -->
-  <div class="card">
+  <div class="card-small">
     <div class="head"><span>تقدمك هذا الأسبوع</span><span>85%</span></div>
     <div class="bars"><div><i></i></div><div><i></i></div><div><i></i></div></div>
     <p style="font-size:11px; color:#888; margin-top:10px;">استمر، أنت تقترب من أهدافك 💚</p>
   </div>
 </section>
 
+<!-- الكروت البيضا تحت الصورة -->
+<section class="cards-section">
+  <div class="cards-title"><span>All Models.</span> <small>Take your pick.</small></div>
+  <div class="cards-scroll">
+
+    <div class="apple-card">
+      <div class="new">NEW</div>
+      <h3>جلسة فردية<br>مع أخصائي معتمد</h3>
+      <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600" alt="">
+      <div class="dots"><i></i><i></i><i></i><i></i></div>
+      <p>جلسة 45 دقيقة، فيديو أو صوت، بسرية تامة. احجز من 250 ج أو 25 ج / أسبوع.</p>
+      <div class="price-row"><span class="price">احجز من 250 ج</span><button class="buy">Buy</button></div>
+    </div>
+
+    <div class="apple-card">
+      <div class="new">NEW</div>
+      <h3>جلسة جماعية<br>دعم وتفريغ نفسي</h3>
+      <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600" alt="">
+      <div class="dots"><i></i><i></i><i></i><i></i></div>
+      <p>مجموعة صغيرة 6 أشخاص، مع مرشد نفسي. احجز من 150 ج أو 15 ج / أسبوع.</p>
+      <div class="price-row"><span class="price">احجز من 150 ج</span><button class="buy">Buy</button></div>
+    </div>
+
+    <div class="apple-card">
+      <div class="new">الأكثر طلباً</div>
+      <h3>استشارة عاجلة<br>خلال 30 دقيقة</h3>
+      <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=600" alt="">
+      <div class="dots"><i></i><i></i><i></i><i></i></div>
+      <p>لو محتاج حد يتكلم معاك دلوقتي، أخصائي متاح 24 ساعة. احجز من 120 ج.</p>
+      <div class="price-row"><span class="price">احجز من 120 ج</span><button class="buy">Buy</button></div>
+    </div>
+
+    <div class="apple-card">
+      <div class="new">OFFER</div>
+      <h3>باقة شهرية<br>4 جلسات + متابعة</h3>
+      <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600" alt="">
+      <div class="dots"><i></i><i></i><i></i><i></i></div>
+      <p>4 جلسات فردية + تمارين يومية + متابعة واتساب. وفر 30% على الباقة.</p>
+      <div class="price-row"><span class="price">احجز من 750 ج</span><button class="buy">Buy</button></div>
+    </div>
+
+  </div>
+
+  <div class="cards-title" style="margin-top:35px;"><span>Ways to save.</span> <small>Right here at Waai.</small></div>
+  <div class="cards-scroll">
+    <div class="apple-card">
+      <div class="new">STUDENT OFFER</div>
+      <h3>خصم للطلبة<br>خصم 40% على أول جلسة</h3>
+      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600" alt="">
+      <div class="dots"><i></i><i></i><i></i><i></i></div>
+      <p>بكارنيه الجامعة، أول جلسة بـ 150 ج بدل 250 ج، ومتابعة مجانية أسبوع.</p>
+      <div class="price-row"><span class="price">150 ج بدل 250 ج</span><button class="buy">Buy</button></div>
+    </div>
+    <div class="apple-card">
+      <div class="new">FAMILY</div>
+      <h3>باقة العائلة<br>لـ 3 أفراد</h3>
+      <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=600" alt="">
+      <div class="dots"><i></i><i></i><i></i><i></i></div>
+      <p>جلسات للأسرة كلها، مع أخصائي أسري، وخصم 25% على الباقة.</p>
+      <div class="price-row"><span class="price">احجز من 600 ج</span><button class="buy">Buy</button></div>
+    </div>
+  </div>
+</section>
+
 </body>
-</html>
+  </html>
