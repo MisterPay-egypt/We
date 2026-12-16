@@ -51,15 +51,16 @@ nav a {color:#D9E8DD; text-decoration:none;}
 .card-small .bars div:nth-child(2) i{width:45%; background:#E8D9B0;}
 .card-small .bars div:nth-child(3) i{width:85%;}
 
-/* ===== الكروت الجديدة - زي Apple ===== */
+/* الكروت */
 .cards-section {padding:20px 5% 60px; background:#0F3D2E;}
-.cards-title {font-size:24px; font-weight:900; margin-bottom:18px; text-align:right;}
+.cards-title {font-size:24px; font-weight:900; margin-bottom:18px; text-align:right; margin-top:35px;}
 .cards-title span {color:#E8D9B0;}
 .cards-title small {color:#CDE0D3; font-size:18px; font-weight:600;}
-.cards-scroll {display:flex; gap:16px; overflow-x:auto; padding-bottom:10px; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;}
+.cards-title:first-child{margin-top:0;}
+.cards-scroll {display:flex; gap:16px; overflow-x:auto; padding-bottom:10px; scroll-snap-type:x mandatory;}
 .cards-scroll::-webkit-scrollbar{display:none;}
 .apple-card {min-width:280px; max-width:300px; background:#fff; color:#111; border-radius:22px; padding:20px; scroll-snap-align:start; flex-shrink:0; display:flex; flex-direction:column;}
-.apple-card .new {color:#B6441C; font-size:11px; font-weight:800; letter-spacing:1px;}
+.apple-card .new {color:#B6441C; font-size:11px; font-weight:800;}
 .apple-card h3 {font-size:19px; line-height:1.4; margin:4px 0 12px; font-weight:800;}
 .apple-card img {width:100%; height:200px; object-fit:cover; border-radius:16px; margin-bottom:12px;}
 .apple-card .dots {display:flex; gap:5px; justify-content:center; margin-bottom:12px;}
@@ -71,12 +72,7 @@ nav a {color:#D9E8DD; text-decoration:none;}
 .apple-card .buy {background:#0071E3; color:#fff; border:none; padding:7px 16px; border-radius:20px; font-weight:700; cursor:pointer;}
 
 @media(max-width:768px){
-  .hero h1{font-size:30px;}
-  .laptop{width:92%;}
-  .phone{display:none;}
-  .card-small{display:none;}
-  nav{display:none;}
-  .apple-card{min-width:250px;}
+  .hero h1{font-size:30px;} .laptop{width:92%;} .phone{display:none;} .card-small{display:none;} nav{display:none;} .apple-card{min-width:250px;}
 }
 </style>
 </head>
@@ -92,100 +88,59 @@ nav a {color:#D9E8DD; text-decoration:none;}
   <div class="badge">✦ منصة موثوقة للصحة النفسية</div>
   <h1>دعم نفسي وإنساني<br>يُعيد لحياتك <b>توازنها</b> ONLINE</h1>
   <p>جلسات علاج نفسي أونلاين مع نخبة من الأخصائيين المعتمدين، بسرية تامة ومرونة كاملة، في أي وقت ومن أي مكان.</p>
-  <div class="buttons">
-    <button class="btn1">احجز جلستك الآن</button>
-    <button class="btn2">اعرف المزيد</button>
-  </div>
+  <div class="buttons"><button class="btn1">احجز جلستك الآن</button><button class="btn2">اعرف المزيد</button></div>
 </section>
 
 <section class="showcase">
   <div class="laptop">
     <div class="laptop-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="search">🔍 www.waai-platform.com</div></div>
     <div class="laptop-body">
-      <div class="text">
-        <h3>مساحة آمنة<br><span>لتتحدث وتتعافى</span></h3>
-        <p>اختر أخصائيك، احجز جلستك، وابدأ رحلة التعافي اليوم، مع متابعة مستمرة ودعم إنساني حقيقي.</p>
-        <div class="mini-btn"><button class="a">ابدأ الآن</button><button class="b">شاهد الأخصائيين</button></div>
-      </div>
+      <div class="text"><h3>مساحة آمنة<br><span>لتتحدث وتتعافى</span></h3><p>اختر أخصائيك، احجز جلستك، وابدأ رحلة التعافي اليوم، مع متابعة مستمرة ودعم إنساني حقيقي.</p><div class="mini-btn"><button class="a">ابدأ الآن</button><button class="b">شاهد الأخصائيين</button></div></div>
       <div class="img-box"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600" alt=""></div>
     </div>
   </div>
-  <div class="phone">
-    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400" alt="">
-    <h4>جلسة مع د. سارة</h4>
-    <p>أخصائية علاج نفسي - 12 سنة خبرة</p>
-    <div class="row"><div>⭐ 4.9<br>تقييم</div><div>📅 اليوم<br>متاحة</div></div>
-  </div>
-  <div class="card-small">
-    <div class="head"><span>تقدمك هذا الأسبوع</span><span>85%</span></div>
-    <div class="bars"><div><i></i></div><div><i></i></div><div><i></i></div></div>
-    <p style="font-size:11px; color:#888; margin-top:10px;">استمر، أنت تقترب من أهدافك 💚</p>
-  </div>
+  <div class="phone"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400" alt=""><h4>جلسة مع د. سارة</h4><p>أخصائية علاج نفسي - 12 سنة خبرة</p><div class="row"><div>⭐ 4.9<br>تقييم</div><div>📅 اليوم<br>متاحة</div></div></div>
+  <div class="card-small"><div class="head"><span>تقدمك هذا الأسبوع</span><span>85%</span></div><div class="bars"><div><i></i></div><div><i></i></div><div><i></i></div></div><p style="font-size:11px; color:#888; margin-top:10px;">استمر، أنت تقترب من أهدافك 💚</p></div>
 </section>
 
-<!-- الكروت البيضا تحت الصورة -->
 <section class="cards-section">
+
+  <!-- مصفوفة 1 -->
   <div class="cards-title"><span>All Models.</span> <small>Take your pick.</small></div>
   <div class="cards-scroll">
-
-    <div class="apple-card">
-      <div class="new">NEW</div>
-      <h3>جلسة فردية<br>مع أخصائي معتمد</h3>
-      <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600" alt="">
-      <div class="dots"><i></i><i></i><i></i><i></i></div>
-      <p>جلسة 45 دقيقة، فيديو أو صوت، بسرية تامة. احجز من 250 ج أو 25 ج / أسبوع.</p>
-      <div class="price-row"><span class="price">احجز من 250 ج</span><button class="buy">Buy</button></div>
-    </div>
-
-    <div class="apple-card">
-      <div class="new">NEW</div>
-      <h3>جلسة جماعية<br>دعم وتفريغ نفسي</h3>
-      <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600" alt="">
-      <div class="dots"><i></i><i></i><i></i><i></i></div>
-      <p>مجموعة صغيرة 6 أشخاص، مع مرشد نفسي. احجز من 150 ج أو 15 ج / أسبوع.</p>
-      <div class="price-row"><span class="price">احجز من 150 ج</span><button class="buy">Buy</button></div>
-    </div>
-
-    <div class="apple-card">
-      <div class="new">الأكثر طلباً</div>
-      <h3>استشارة عاجلة<br>خلال 30 دقيقة</h3>
-      <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=600" alt="">
-      <div class="dots"><i></i><i></i><i></i><i></i></div>
-      <p>لو محتاج حد يتكلم معاك دلوقتي، أخصائي متاح 24 ساعة. احجز من 120 ج.</p>
-      <div class="price-row"><span class="price">احجز من 120 ج</span><button class="buy">Buy</button></div>
-    </div>
-
-    <div class="apple-card">
-      <div class="new">OFFER</div>
-      <h3>باقة شهرية<br>4 جلسات + متابعة</h3>
-      <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600" alt="">
-      <div class="dots"><i></i><i></i><i></i><i></i></div>
-      <p>4 جلسات فردية + تمارين يومية + متابعة واتساب. وفر 30% على الباقة.</p>
-      <div class="price-row"><span class="price">احجز من 750 ج</span><button class="buy">Buy</button></div>
-    </div>
-
+    <div class="apple-card"><div class="new">NEW</div><h3>جلسة فردية<br>مع أخصائي معتمد</h3><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>جلسة 45 دقيقة، فيديو أو صوت، بسرية تامة.</p><div class="price-row"><span class="price">احجز من 250 ج</span><button class="buy">Buy</button></div></div>
+    <div class="apple-card"><div class="new">NEW</div><h3>جلسة جماعية<br>دعم وتفريغ نفسي</h3><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>مجموعة صغيرة 6 أشخاص، مع مرشد نفسي.</p><div class="price-row"><span class="price">احجز من 150 ج</span><button class="buy">Buy</button></div></div>
+    <div class="apple-card"><div class="new">الأكثر طلباً</div><h3>استشارة عاجلة<br>خلال 30 دقيقة</h3><img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>أخصائي متاح 24 ساعة، لو محتاج حد دلوقتي.</p><div class="price-row"><span class="price">احجز من 120 ج</span><button class="buy">Buy</button></div></div>
+    <div class="apple-card"><div class="new">OFFER</div><h3>باقة شهرية<br>4 جلسات + متابعة</h3><img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>4 جلسات + تمارين يومية + متابعة واتساب.</p><div class="price-row"><span class="price">احجز من 750 ج</span><button class="buy">Buy</button></div></div>
   </div>
 
-  <div class="cards-title" style="margin-top:35px;"><span>Ways to save.</span> <small>Right here at Waai.</small></div>
+  <!-- مصفوفة 2 -->
+  <div class="cards-title"><span>Ways to save.</span> <small>Right here at Waai.</small></div>
   <div class="cards-scroll">
-    <div class="apple-card">
-      <div class="new">STUDENT OFFER</div>
-      <h3>خصم للطلبة<br>خصم 40% على أول جلسة</h3>
-      <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600" alt="">
-      <div class="dots"><i></i><i></i><i></i><i></i></div>
-      <p>بكارنيه الجامعة، أول جلسة بـ 150 ج بدل 250 ج، ومتابعة مجانية أسبوع.</p>
-      <div class="price-row"><span class="price">150 ج بدل 250 ج</span><button class="buy">Buy</button></div>
-    </div>
-    <div class="apple-card">
-      <div class="new">FAMILY</div>
-      <h3>باقة العائلة<br>لـ 3 أفراد</h3>
-      <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=600" alt="">
-      <div class="dots"><i></i><i></i><i></i><i></i></div>
-      <p>جلسات للأسرة كلها، مع أخصائي أسري، وخصم 25% على الباقة.</p>
-      <div class="price-row"><span class="price">احجز من 600 ج</span><button class="buy">Buy</button></div>
-    </div>
+    <div class="apple-card"><div class="new">STUDENT OFFER</div><h3>خصم للطلبة<br>خصم 40% على أول جلسة</h3><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>بكارنيه الجامعة، أول جلسة بـ 150 ج بدل 250 ج.</p><div class="price-row"><span class="price">150 ج بدل 250 ج</span><button class="buy">Buy</button></div></div>
+    <div class="apple-card"><div class="new">FAMILY</div><h3>باقة العائلة<br>لـ 3 أفراد</h3><img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>جلسات للأسرة كلها، مع أخصائي أسري.</p><div class="price-row"><span class="price">احجز من 600 ج</span><button class="buy">Buy</button></div></div>
+    <div class="apple-card"><div class="new">COUPLE</div><h3>جلسة للأزواج<br>تحسين التواصل</h3><img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>جلسة مشتركة للأزواج، مع خطة علاجية.</p><div class="price-row"><span class="price">احجز من 350 ج</span><button class="buy">Buy</button></div></div>
   </div>
+
+  <!-- مصفوفة 3 - جديدة -->
+  <div class="cards-title"><span>Meet Our Specialists.</span> <small>Choose your therapist.</small></div>
+  <div class="cards-scroll">
+    <div class="apple-card"><div class="new">TOP RATED</div><h3>د. سارة أحمد<br>علاج القلق والتوتر</h3><img src="https://images.unsplash.com/photo-1594744803329-e58b31de8bf5?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>12 سنة خبرة، ⭐ 4.9، أكثر من 1200 جلسة ناجحة.</p><div class="price-row"><span class="price">250 ج / جلسة</span><button class="buy">Book</button></div></div>
+    <div class="apple-card"><div class="new">NEW</div><h3>د. محمد علي<br>علاج الاكتئاب</h3><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>10 سنوات خبرة، متخصص في العلاج المعرفي السلوكي CBT.</p><div class="price-row"><span class="price">280 ج / جلسة</span><button class="buy">Book</button></div></div>
+    <div class="apple-card"><div class="new">EXPERT</div><h3>د. نور الهدى<br>إرشاد أسري وتربوي</h3><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>15 سنة خبرة، متخصصة في مشاكل الأطفال والمراهقين.</p><div class="price-row"><span class="price">300 ج / جلسة</span><button class="buy">Book</button></div></div>
+    <div class="apple-card"><div class="new">ONLINE NOW</div><h3>د. كريم سامي<br>علاج الإدمان والضغوط</h3><img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>متاح الآن، استشارة عاجلة خلال 30 دقيقة.</p><div class="price-row"><span class="price">220 ج / جلسة</span><button class="buy">Book</button></div></div>
+  </div>
+
+  <!-- مصفوفة 4 - جديدة -->
+  <div class="cards-title"><span>Programs for You.</span> <small>Start your journey.</small></div>
+  <div class="cards-scroll">
+    <div class="apple-card"><div class="new">7 DAYS</div><h3>برنامج تهدئة<br>7 أيام للتوازن</h3><img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>تمارين تنفس وتأمل يومية، 10 دقايق كل يوم، مع متابعة.</p><div class="price-row"><span class="price">مجاني - جربه</span><button class="buy">Start</button></div></div>
+    <div class="apple-card"><div class="new">BEST SELLER</div><h3>برنامج الثقة<br>21 يوم لبناء الثقة</h3><img src="https://images.unsplash.com/photo-1506126279646-a697353d3166?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>21 يوم، تمارين عملية + جلسة أسبوعية مع أخصائي.</p><div class="price-row"><span class="price">450 ج / برنامج</span><button class="buy">Join</button></div></div>
+    <div class="apple-card"><div class="new">FOR TEENS</div><h3>برنامج المراهقين<br>تعامل مع الضغط</h3><img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>للمراهقين من 13 لـ 18 سنة، مع أخصائي متخصص.</p><div class="price-row"><span class="price">350 ج / برنامج</span><button class="buy">Join</button></div></div>
+    <div class="apple-card"><div class="new">SLEEP</div><h3>برنامج النوم<br>نوم عميق بدون قلق</h3><img src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=600"><div class="dots"><i></i><i></i><i></i><i></i></div><p>14 يوم، تمارين نوم + موسيقى هادئة + متابعة.</p><div class="price-row"><span class="price">200 ج / برنامج</span><button class="buy">Join</button></div></div>
+  </div>
+
 </section>
 
 </body>
-  </html>
+                                                                                                 </html>
