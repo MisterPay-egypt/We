@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة وعي - للصحة النفسية</title>
+<style>
+* {margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, sans-serif;}
+body {background:#0F3D2E; color:#fff; overflow-x:hidden;}
+/* الهيدر */
+header {display:flex; justify-content:space-between; align-items:center; padding:20px 5%;}
+.logo {display:flex; align-items:center; gap:10px; font-size:22px; font-weight:800;}
+.logo span {background:#E8D9B0; color:#0F3D2E; width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px;}
+nav {display:flex; gap:25px; font-size:15px; color:#D9E8DD;}
+nav a {color:#D9E8DD; text-decoration:none;}
+.btn-top {background:#E8D9B0; color:#0F3D2E; padding:10px 22px; border-radius:30px; font-weight:700; border:none; cursor:pointer;}
+/* الهيرو */
+.hero {text-align:center; padding:30px 5% 0;}
+.hero .badge {background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); padding:7px 16px; border-radius:30px; font-size:13px; color:#E8D9B0;}
+.hero h1 {font-size:44px; line-height:1.2; margin:18px 0 12px; font-weight:900;}
+.hero h1 b {color:#E8D9B0;}
+.hero p {color:#CDE0D3; max-width:650px; margin:0 auto 22px; line-height:1.7; font-size:16px;}
+.buttons {display:flex; gap:12px; justify-content:center;}
+.btn1 {background:#E8D9B0; color:#0F3D2E; padding:13px 28px; border-radius:30px; font-weight:800; border:none; cursor:pointer;}
+.btn2 {background:transparent; color:#fff; padding:13px 28px; border-radius:30px; border:1px solid #fff; font-weight:700; cursor:pointer;}
+/* منطقة الموبايلات */
+.showcase {position:relative; display:flex; justify-content:center; align-items:flex-end; margin-top:40px; padding-bottom:60px;}
+/* اللابتوب الكبير */
+.laptop {width:68%; max-width:760px; background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 30px 60px rgba(0,0,0,.4); position:relative; z-index:2;}
+.laptop-top {background:#F6F0DD; padding:14px; display:flex; gap:8px; align-items:center;}
+.dot {width:10px; height:10px; border-radius:50%; background:#FF5F57;}
+.dot:nth-child(2){background:#FEBC2E;} .dot:nth-child(3){background:#28C840;}
+.search {background:#fff; flex:1; border-radius:20px; padding:6px 14px; font-size:12px; color:#888; margin-right:10px;}
+.laptop-body {display:flex; padding:20px; gap:18px; color:#222; text-align:right;}
+.laptop-body .text {flex:1;}
+.laptop-body h3 {font-size:22px; line-height:1.4; margin-bottom:10px;}
+.laptop-body h3 span {color:#0F7A4A;}
+.laptop-body p {font-size:13px; color:#666; line-height:1.6;}
+.laptop-body .img-box {width:45%; border-radius:14px; overflow:hidden;}
+.laptop-body .img-box img {width:100%; height:100%; object-fit:cover; display:block;}
+.mini-btn {display:flex; gap:8px; margin-top:14px;}
+.mini-btn button {padding:8px 16px; border-radius:20px; border:none; font-weight:700; cursor:pointer;}
+.mini-btn .a {background:#0F3D2E; color:#fff;}
+.mini-btn .b {background:#E8D9B0; color:#0F3D2E;}
+/* الموبايل */
+.phone {width:180px; background:#fff; border-radius:26px; padding:10px; color:#222; position:absolute; left:8%; bottom:0; z-index:3; box-shadow:0 20px 40px rgba(0,0,0,.4); transform:rotate(-3deg);}
+.phone img {width:100%; border-radius:18px; height:130px; object-fit:cover;}
+.phone h4 {font-size:14px; margin:8px 0 4px;}
+.phone p {font-size:11px; color:#777; line-height:1.5;}
+.phone .row {display:flex; gap:6px; margin-top:8px;}
+.phone .row div {flex:1; background:#F6F0DD; padding:8px; border-radius:12px; text-align:center; font-size:11px; font-weight:700;}
+/* كارت صغير */
+.card {position:absolute; right:6%; bottom:20px; background:#fff; color:#222; width:210px; border-radius:16px; padding:14px; z-index:3; box-shadow:0 20px 40px rgba(0,0,0,.35);}
+.card .head {display:flex; justify-content:space-between; font-size:12px; font-weight:800;}
+.card .bars div {height:8px; background:#eee; border-radius:10px; margin-top:8px; overflow:hidden;}
+.card .bars div i {display:block; height:100%; background:#0F7A4A; width:70%;}
+.card .bars div:nth-child(2) i{width:45%; background:#E8D9B0;}
+.card .bars div:nth-child(3) i{width:85%;}
+@media(max-width:768px){
+  .hero h1{font-size:30px;}
+  .laptop{width:92%;}
+  .phone{display:none;}
+  .card{display:none;}
+  nav{display:none;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><span>و</span> منصة وعي</div>
+  <nav><a href="#">الرئيسية</a><a href="#">خدماتنا</a><a href="#">الأخصائيون</a><a href="#">قصص نجاح</a><a href="#">المدونة</a></nav>
+  <button class="btn-top">احجز جلستك ←</button>
+</header>
+
+<section class="hero">
+  <div class="badge">✦ منصة موثوقة للصحة النفسية</div>
+  <h1>دعم نفسي وإنساني<br>يُعيد لحياتك <b>توازنها</b> ONLINE</h1>
+  <p>جلسات علاج نفسي أونلاين مع نخبة من الأخصائيين المعتمدين، بسرية تامة ومرونة كاملة، في أي وقت ومن أي مكان.</p>
+  <div class="buttons">
+    <button class="btn1">احجز جلستك الآن</button>
+    <button class="btn2">اعرف المزيد</button>
+  </div>
+</section>
+
+<section class="showcase">
+  <!-- اللابتوب -->
+  <div class="laptop">
+    <div class="laptop-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="search">🔍 www.waai-platform.com</div></div>
+    <div class="laptop-body">
+      <div class="text">
+        <h3>مساحة آمنة<br><span>لتتحدث وتتعافى</span></h3>
+        <p>اختر أخصائيك، احجز جلستك، وابدأ رحلة التعافي اليوم، مع متابعة مستمرة ودعم إنساني حقيقي.</p>
+        <div class="mini-btn"><button class="a">ابدأ الآن</button><button class="b">شاهد الأخصائيين</button></div>
+      </div>
+      <div class="img-box"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600" alt="صورة"></div>
+    </div>
+  </div>
+
+  <!-- الموبايل -->
+  <div class="phone">
+    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400" alt="">
+    <h4>جلسة مع د. سارة</h4>
+    <p>أخصائية علاج نفسي - 12 سنة خبرة</p>
+    <div class="row"><div>⭐ 4.9<br>تقييم</div><div>📅 اليوم<br>متاحة</div></div>
+  </div>
+
+  <!-- كارت -->
+  <div class="card">
+    <div class="head"><span>تقدمك هذا الأسبوع</span><span>85%</span></div>
+    <div class="bars"><div><i></i></div><div><i></i></div><div><i></i></div></div>
+    <p style="font-size:11px; color:#888; margin-top:10px;">استمر، أنت تقترب من أهدافك 💚</p>
+  </div>
+</section>
+
+</body>
+</html>
